@@ -1,0 +1,596 @@
+[
+ {
+  "id": "punch-zoom",
+  "title": "Punch zoom",
+  "description": "An instant scale jump on a key word or a jump cut. Hides cuts and adds emphasis.",
+  "prompt": "Add punch-zooms: at each jump cut and on the 3–5 strongest words, cut the scale from 100% to 112–118% centred on the face (eyes on the upper third). The change happens on the cut, not as an animated zoom. Alternate scales so two consecutive cuts never use the same one. On 1080p footage stay at 115% max. Optional 2-frame motion blur on the jump.",
+  "duration_s": 0.5,
+  "group": "Zoom & motion",
+  "tags": "punch zoom"
+ },
+ {
+  "id": "whip-pan",
+  "title": "Whip pan",
+  "description": "A fast blurred swipe joining two shots. Use once or twice, between moving shots.",
+  "prompt": "Add a whip-pan transition between [shot A] and [shot B]: the last 4 frames of A slide out sideways 400–600 px with strong directional motion blur, the first 4 frames of B slide in from the opposite side with the same blur, total 8–10 frames, ease-in then ease-out. Match the direction to the camera movement in the shots. Land the first clean frame of B on a beat. One soft swish sound at most.",
+  "duration_s": 0.35,
+  "group": "Transitions",
+  "tags": "whip pan"
+ },
+ {
+  "id": "mask-reveal",
+  "title": "Mask reveal",
+  "description": "A shape or line wipes to reveal the next shot or text.",
+  "prompt": "Add a mask-reveal: a 2 px brand-accent line draws from the centre (scaleX 0 → 1, 12 frames), then the next shot or the title rises out of it through a mask whose edge is the line, 12 frames, ease-in-out-cubic. For shot changes, the mask follows the direction of motion in the outgoing shot. Use it at a section change only.",
+  "duration_s": 1.0,
+  "group": "Text & graphics",
+  "tags": "mask reveal"
+ },
+ {
+  "id": "words-behind-subject",
+  "title": "Words behind subject",
+  "description": "Big text placed between the background and the person, so the person stands in front of it.",
+  "prompt": "Put the word [WORD] behind me: cut me out with the person-segmentation (or green-screen key) script, then layer background → the word → me → captions. The word is the display font at 260–340 px, brand colour or white, with under 30% overlap with my head so it still reads. It rises in 12 frames (ease-out-expo) on the spoken word and holds 1.5–2 s. Check the matte edges on hair.",
+  "duration_s": 2.0,
+  "group": "3D & cut-outs",
+  "tags": "words behind subject"
+ },
+ {
+  "id": "glitch",
+  "title": "Glitch",
+  "description": "Digital RGB split and slice jumps. For tech, gaming, neon and 'error' moments.",
+  "prompt": "Add a glitch on [timecode]: 6–8 frames of RGB channel split (red +8 px, blue −8 px), 3–4 horizontal slice offsets of 20–60 px, a brief scanline overlay and one frame of pixel blocks, then snap back cleanly. One short digital crackle sound. Use it at most twice in the whole reel, and only for tech or neon styles.",
+  "duration_s": 0.3,
+  "group": "Transitions",
+  "tags": "glitch"
+ },
+ {
+  "id": "light-leak",
+  "title": "Light leak",
+  "description": "A warm burst of film light across the frame. For cinematic transitions and nostalgic moments.",
+  "prompt": "Add a light-leak: a warm orange-to-cream gradient blob drifting across the frame, screen blend at 30–45% opacity, rising over 4 frames, peaking at the cut point and fading over 8 frames. Keep faces readable at the peak. Use at act changes only (max 2 per reel).",
+  "duration_s": 0.6,
+  "group": "Texture & light",
+  "tags": "light leak"
+ },
+ {
+  "id": "camera-shake",
+  "title": "Camera shake",
+  "description": "A short, decaying jolt on an impact. For slams, drops and hits.",
+  "prompt": "Add a camera-shake on [timecode / word]: random-direction position offsets starting at 12 px and 0.6° rotation, decaying to zero over 8–10 frames, with slight motion blur. Scale the frame to 104% first so edges never show. Pair with one low hit sound at quiet volume. Only on real impacts, max 3 times per reel.",
+  "duration_s": 0.35,
+  "group": "Zoom & motion",
+  "tags": "camera shake"
+ },
+ {
+  "id": "number-counter",
+  "title": "Number counter",
+  "description": "A number counts up to the figure you said. For stats, years, prices and quantities you can prove.",
+  "prompt": "Add a number-counter for [exact number I gave you] at the moment it is spoken: the number counts up from 0 (or from a nearby round number) over 18–24 frames with ease-out so it slows into the final value, 260 px hero size in the display font, tabular figures so digits don't jump, with a one-line label at 44 px below. Format Indian style (1,00,000) if the figure is in rupees or Indian units. Never invent a number.",
+  "duration_s": 1.2,
+  "group": "Data & numbers",
+  "tags": "number counter"
+ },
+ {
+  "id": "arrow-callout",
+  "title": "Arrow callout",
+  "description": "A hand-drawn or clean arrow points at a feature with a short label.",
+  "prompt": "Add an arrow-callout on [feature] at [timecode]: a 6 px brand-accent arrow draws on along a slight curve over 10 frames (stroke-dashoffset), the head pops in with a small overshoot, and a 2–4 word label (52 px, weight 700) rises next to it. If the object moves, track it so the arrow stays on target. Hold for at least words × 7 + 12 frames, exit in 6 frames.",
+  "duration_s": 1.5,
+  "group": "Callouts & UI",
+  "tags": "arrow callout"
+ },
+ {
+  "id": "map-route",
+  "title": "Map route",
+  "description": "A route line draws across a map between places. For travel, delivery, locations and stories.",
+  "prompt": "Add a map-route from [place A] to [place B] (and [place C] if needed) using the remotion-maps skill or the map script: a clean muted map in brand tones, the route line drawing on over 1–1.5 s with ease-in-out, pins dropping with a small bounce at each stop, place names in caps kicker style, and a slow camera push following the line. Use real geography; label only places I named.",
+  "duration_s": 3.0,
+  "group": "Data & numbers",
+  "tags": "map route"
+ },
+ {
+  "id": "ken-burns",
+  "title": "Ken Burns",
+  "description": "A slow pan and zoom over a still photo. Makes photos feel alive.",
+  "prompt": "Animate the photos with ken-burns: each photo slowly pushes from 100% to 108–112% while drifting 20–40 px toward the important subject over its whole hold (3–5 s), linear or very gentle ease. Start and end on well-composed frames (faces on thirds, no cut-off heads). Alternate push-in and pull-out between consecutive photos. Grade all photos to one look.",
+  "duration_s": 4.0,
+  "group": "Zoom & motion",
+  "tags": "ken burns"
+ },
+ {
+  "id": "split-screen",
+  "title": "Split screen",
+  "description": "Two shots side by side or stacked. For comparisons, before/after and reactions.",
+  "prompt": "Add a split-screen at [timecode]: two halves stacked top/bottom (or left/right for 1:1), each framed so its subject is centred in its half, a 6 px divider in the brand colour. The second half slides in over 12 frames (ease-out-expo). Label each half (BEFORE / AFTER, WRONG / RIGHT) in caps at 44 px in the same position. Keep both halves graded identically.",
+  "duration_s": 2.5,
+  "group": "Layout",
+  "tags": "split screen"
+ },
+ {
+  "id": "picture-in-picture",
+  "title": "Picture-in-picture",
+  "description": "A small window with the speaker or a second view over the main shot.",
+  "prompt": "Add picture-in-picture: while B-roll or a screen recording is full-screen, keep the speaker in a rounded window (28% of width, radius 28 px, 3 px white border at 60%, soft shadow) in the top-left inside the safe zone. It scales in from 0.9 over 10 frames and moves out of the way if it would cover something important. Audio stays continuous.",
+  "duration_s": 3.0,
+  "group": "Layout",
+  "tags": "picture in picture"
+ },
+ {
+  "id": "freeze-frame",
+  "title": "Freeze frame",
+  "description": "The picture stops on a moment, often with a label. For introductions, reactions and 'wait for it'.",
+  "prompt": "Add a freeze-frame at [timecode]: hold the frame for 1–1.5 s, add a quick white flash (2 frames at 40%) and a slight desaturation (−30%) on the frozen frame, a soft camera-shutter sound, then a label (name, 'that's me', or the problem) that pops in. Resume with a 4-frame push-in. Use once.",
+  "duration_s": 1.5,
+  "group": "Text & graphics",
+  "tags": "freeze frame"
+ },
+ {
+  "id": "speed-ramp",
+  "title": "Speed ramp",
+  "description": "Speeds up and slows down inside one shot. For action, reveals and transformations.",
+  "prompt": "Add a speed-ramp on [shot]: play at 100%, ramp up to 300–400% over 6 frames through the dull part of the motion, then ramp down to 40–50% slow motion right on the key action (the pour, the jump, the reveal), and back to 100% after. Use frame blending or optical flow so the slow part stays smooth. Land the slow-motion moment on a beat. Use once or twice per reel.",
+  "duration_s": 2.0,
+  "group": "Zoom & motion",
+  "tags": "speed ramp"
+ },
+ {
+  "id": "product-spin-3d",
+  "title": "3D product spin",
+  "description": "The product rotates in 3D with light gliding over it.",
+  "prompt": "Add a 3D product spin of {{PRODUCT}}: use a 3D model if I have one; otherwise build a 2.5D version from front, side and back cut-out photos (or an extruded box/bottle with my label texture). One full turn in 3–4 s with ease-in-out, a soft key light from top-left, a rim light, a contact shadow, and a highlight that glides across the surface. Never change the label or colours; check the label isn't mirrored at any angle.",
+  "duration_s": 3.5,
+  "group": "3D & cut-outs",
+  "tags": "product spin 3d"
+ },
+ {
+  "id": "typewriter-text",
+  "title": "Typewriter text",
+  "description": "Text types out character by character with a cursor.",
+  "prompt": "Add typewriter-text for [text]: a mono font at 56 px, characters appearing at irregular intervals (2–5 frames each) with a blinking cursor, finishing before the line is spoken in full. Soft, low key-click sound on groups of characters, not every letter. Place as a lower third at x = 96 px or on a paper card for documentary style.",
+  "duration_s": 2.0,
+  "group": "Text & graphics",
+  "tags": "typewriter text"
+ },
+ {
+  "id": "highlight-box",
+  "title": "Highlight box",
+  "description": "A box or marker draws around the important part of the screen.",
+  "prompt": "Add a highlight-box on [the line / button / area] at [timecode]: dim the rest of the frame to 60% brightness, draw a rounded rectangle (4 px brand accent stroke) around the target over 10 frames (stroke draw-on), optionally zoom the frame 110% toward it. Hold while it is being explained, then release in 6 frames. Blur any personal data visible in the frame.",
+  "duration_s": 2.0,
+  "group": "Callouts & UI",
+  "tags": "highlight box"
+ },
+ {
+  "id": "phone-mockup",
+  "title": "Phone mockup",
+  "description": "Your app, website or screen recording shown inside a phone.",
+  "prompt": "Put the screen recording [file] inside a phone-mockup: a clean, unbranded modern phone frame with rounded screen corners, placed centre or left third, tilted 0–8°, with a soft shadow on a brand-colour or blurred background. It rises in over 14 frames (ease-out-expo). Zoom the camera toward taps or important parts; add a small tap ripple at each touch. Blur personal data in the recording.",
+  "duration_s": 4.0,
+  "group": "Layout",
+  "tags": "phone mockup"
+ },
+ {
+  "id": "newspaper-cutout",
+  "title": "Newspaper cut-out",
+  "description": "Headlines and photos look cut from paper and stuck to the screen.",
+  "prompt": "Add a newspaper-cutout moment for [headline / fact I gave you]: a paper texture card with a slightly torn edge, the text in a bold serif headline font with grey body rows (not real filler text), a soft drop shadow, a 2° tilt, and a quick stamp-in (scale 1.15 → 1.0 in 5 frames) with a paper rustle sound. Use only real, checked headlines; for my own story, write it as a styled card, not a fake news article.",
+  "duration_s": 2.0,
+  "group": "Text & graphics",
+  "tags": "newspaper cutout"
+ },
+ {
+  "id": "zoom-blur",
+  "title": "Zoom Blur Transition",
+  "group": "Transitions",
+  "description": "A fast radial zoom-blur that punches into the next shot.",
+  "prompt": "Add a zoom-blur transition between [shot A] and [shot B]: last 4 frames of A scale 1.0 → 1.35 with radial blur growing to 30 px from the centre, first 4 frames of B scale 1.35 → 1.0 with the blur falling to 0. Sync the cut to a beat. Use sfx.zoom-in. Max 3 per minute.",
+  "duration_s": 0.3,
+  "tags": "zoom blur transition"
+ },
+ {
+  "id": "flash-cut",
+  "title": "Flash Cut",
+  "group": "Transitions",
+  "description": "A 2-frame white flash on the beat. Hides jump cuts and adds punch.",
+  "prompt": "Add flash cuts on the 3–6 strongest beats: a white solid at 85% opacity for 1 frame then 40% for 1 frame, exactly on the cut. Never on consecutive cuts. Pair with sfx.snap-hit or the kick of the music. Warn me if there are flashing-light accessibility issues (more than 3 flashes per second is never allowed).",
+  "duration_s": 0.1,
+  "tags": "flash cut"
+ },
+ {
+  "id": "rgb-split",
+  "title": "RGB Split",
+  "group": "Texture & light",
+  "description": "Red and cyan channels split apart on hits. Edgy and techy.",
+  "prompt": "Add an RGB split on 3–5 hits: separate the red and cyan channels ±10 px horizontally for 3 frames, then ease back to aligned over 5 frames. Keep faces readable. Pair with sfx.glitch-short.",
+  "duration_s": 0.3,
+  "tags": "rgb split"
+ },
+ {
+  "id": "vhs-retro",
+  "title": "VHS Retro",
+  "group": "Texture & light",
+  "description": "Scanlines, tape jitter and a timestamp. Throwbacks and 'old me' moments.",
+  "prompt": "Make [section] look like VHS: 480p softness, scanlines every 3 px at 12%, chroma bleed (shift red 2 px), a slow horizontal jitter (±2 px, random), a tracking line rolling down every 4 s, and a 'PLAY ▶' plus date stamp in VCR mono top-left. Desaturate 20%. Return to clean footage with a static-burst cut.",
+  "duration_s": 3,
+  "tags": "vhs retro"
+ },
+ {
+  "id": "film-burn",
+  "title": "Film Burn",
+  "group": "Transitions",
+  "description": "Warm orange burn flares between scenes. Nostalgic and cinematic.",
+  "prompt": "Add film-burn transitions between chapters: an orange-to-white burn texture (generated radial gradients with noise, no stock files unless licensed) sweeping across over 14 frames with screen blend, peaking at the cut. Max 2 per video. Use sfx.whoosh-low quietly.",
+  "duration_s": 0.6,
+  "tags": "film burn"
+ },
+ {
+  "id": "letterbox-bars",
+  "title": "Letterbox In",
+  "group": "Zoom & motion",
+  "description": "Black cinema bars slide in to signal a serious moment.",
+  "prompt": "When the story turns serious at [timestamp], animate 2.39:1 letterbox bars in from top and bottom over 12 frames (ease in-out), hold through the section and slide out after. Titles sit inside the bars if needed.",
+  "duration_s": 0.5,
+  "tags": "letterbox in"
+ },
+ {
+  "id": "vignette-pulse",
+  "title": "Vignette Pulse",
+  "group": "Texture & light",
+  "description": "The edges darken and breathe with the beat. Focus and tension.",
+  "prompt": "Add a vignette that pulses with the music: base vignette 15%, rising to 40% on each kick (attack 2 frames, release 10 frames). Only during [section], not the whole reel.",
+  "duration_s": 2,
+  "tags": "vignette pulse"
+ },
+ {
+  "id": "blur-in",
+  "title": "Blur In",
+  "group": "Zoom & motion",
+  "description": "Shots open from a soft blur into focus. Dreamy openings.",
+  "prompt": "Open [shots] with a focus pull: start at blur 18 px and scale 1.06, resolve to sharp and 1.0 over 14 frames with ease-out. Use for the first shot and chapter openers only. Optional sfx.camera-focus.",
+  "duration_s": 0.5,
+  "tags": "blur in"
+ },
+ {
+  "id": "iris-wipe",
+  "title": "Iris Wipe",
+  "group": "Transitions",
+  "description": "A circle opens or closes on the subject. Playful and retro.",
+  "prompt": "Add an iris transition: the next shot is revealed through a circle growing from the subject's face position (from the person matte) from 0 to full frame over 12 frames; the outgoing shot closes with the reverse. Max 2 per video.",
+  "duration_s": 0.4,
+  "tags": "iris wipe"
+ },
+ {
+  "id": "colour-wipe",
+  "title": "Colour Wipe",
+  "group": "Transitions",
+  "description": "A solid brand-colour panel wipes across between shots.",
+  "prompt": "Add colour-wipe transitions: a brand-accent panel sweeps left to right covering the frame (8 frames), the cut happens under it, then a second panel in the other brand colour reveals the next shot (8 frames). Use sfx.swish. Max 1 every 10 s.",
+  "duration_s": 0.5,
+  "tags": "colour wipe"
+ },
+ {
+  "id": "shape-burst",
+  "title": "Shape Burst",
+  "group": "Text & graphics",
+  "description": "Circles and sparks burst out behind a key word.",
+  "prompt": "On the hero word at [timestamp], burst 10–14 shapes (circles, lines, small stars) in the brand colours outward from behind the word over 14 frames with ease-out and fade. Pair with sfx.pop-double.",
+  "duration_s": 0.6,
+  "tags": "shape burst"
+ },
+ {
+  "id": "progress-bar",
+  "title": "Progress Bar",
+  "group": "Callouts & UI",
+  "description": "A thin bar fills across the top as the video plays. Improves watch time.",
+  "prompt": "Add a progress bar at the very top (y 0–10 px, inside the safe area on 4:5 exports): brand accent fill growing from 0 to 100% across the video length, on a 20% white track. No rounded ends. Hide it in the last 1 s CTA if it clashes.",
+  "duration_s": 0,
+  "tags": "progress bar"
+ },
+ {
+  "id": "subscribe-cta",
+  "title": "Follow / Subscribe CTA",
+  "group": "Callouts & UI",
+  "description": "An animated follow button with a cursor tap at the end.",
+  "prompt": "In the last 3 s, show an animated CTA: a rounded button '{{CTA}}' (brand accent, white 52 px weight 800) pops in, a cursor glides to it and taps (button scales to 0.94 and back), then a check icon replaces the label. Sounds: sfx.click then sfx.follow-ding. Bottom third, centred.",
+  "duration_s": 3,
+  "tags": "follow / subscribe cta"
+ },
+ {
+  "id": "checklist-tick",
+  "title": "Checklist Tick",
+  "group": "Callouts & UI",
+  "description": "Points appear as a list and each gets a satisfying tick.",
+  "prompt": "Show the 3–5 points I list as a checklist card (white, radius 28 px, 48 px text): each item slides in on its spoken timestamp and a green tick draws itself in its box (stroke draw 8 frames) with sfx.ui-select. Card stays on the left 60% of the frame so the speaker stays visible.",
+  "duration_s": 4,
+  "tags": "checklist tick"
+ },
+ {
+  "id": "bar-chart-grow",
+  "title": "Bar Chart Grow",
+  "group": "Data & numbers",
+  "description": "Bars grow up to compare numbers. Before vs after, us vs them.",
+  "prompt": "Make an animated bar chart from these numbers: [label: value, ...]. Bars grow from 0 to value over 18 frames with ease-out, 4 frames apart, value labels count up above each bar. Our bar in the brand accent, others grey. Source line in 24 px under the chart. Use only the numbers I gave you.",
+  "duration_s": 3,
+  "tags": "bar chart grow"
+ },
+ {
+  "id": "notification-pop",
+  "title": "Notification Pop",
+  "group": "Callouts & UI",
+  "description": "An iPhone-style notification drops in with a message or order.",
+  "prompt": "Show a phone notification banner at the top: frosted white card, app icon, bold title '[title]', body '[message]', 'now' timestamp; it drops in from y −160 px with a spring in 8 frames, holds 2 s, slides back up. Sound: sfx.notification. Use real messages only, with permission, blurred names.",
+  "duration_s": 2.5,
+  "tags": "notification pop"
+ },
+ {
+  "id": "price-tag",
+  "title": "Price Tag",
+  "group": "Data & numbers",
+  "description": "A swinging price tag with the offer price and a struck old price.",
+  "prompt": "Show a price tag for {{PRODUCT}}: a tag shape in the brand accent hanging from a string, swinging in with a damped rotation (±12° → 0 over 20 frames); old price struck through in white 40%, new price 110 px weight 900. Sound: sfx.price-ding. Use only prices I gave you.",
+  "duration_s": 2,
+  "tags": "price tag"
+ },
+ {
+  "id": "countdown-timer",
+  "title": "Countdown Timer",
+  "group": "Data & numbers",
+  "description": "A ticking countdown for offers and deadlines.",
+  "prompt": "Show a countdown for the offer: 'Ends in' label and a big HH:MM:SS (or 3-2-1) timer in mono 120 px, digits flip on change (rotateX 90° → 0 in 4 frames), with sfx.tick-tock each second. Use the real deadline I gave you.",
+  "duration_s": 3,
+  "tags": "countdown timer"
+ },
+ {
+  "id": "stamp-text",
+  "title": "Stamp",
+  "group": "Text & graphics",
+  "description": "A rubber-stamp slams onto the screen: APPROVED, SOLD OUT, MYTH.",
+  "prompt": "Slam a stamp on [moment]: text '[WORD]' in a distressed stencil font, 120 px, red (#D7261E) or brand accent, inside a double-border rectangle, rotated −12°; scale 1.6 → 1.0 in 4 frames with a 2-frame camera shake and sfx.stamp. Texture with 15% noise mask.",
+  "duration_s": 0.6,
+  "tags": "stamp"
+ },
+ {
+  "id": "sticker-pop",
+  "title": "Sticker Pop",
+  "group": "Text & graphics",
+  "description": "Cut-out stickers with white borders pop on screen.",
+  "prompt": "Add 2–4 stickers (cut-outs of the product or simple icons) with a 10 px white border and soft shadow; each pops in (scale 0 → 1.15 → 1.0, 6 frames, slight random tilt) with sfx.pop-high and gently wobbles ±2°. Keep them off the face.",
+  "duration_s": 0.5,
+  "tags": "sticker pop"
+ },
+ {
+  "id": "circle-highlight",
+  "title": "Circle Highlight",
+  "group": "Callouts & UI",
+  "description": "A hand-drawn circle draws around the detail you want people to see.",
+  "prompt": "Draw a hand-drawn circle around [detail] at [timestamp]: an imperfect ellipse in the brand accent, 8 px stroke, drawn with stroke-dashoffset over 12 frames, slight overshoot at the end. Track the object if it moves. Sound: sfx.marker-squeak.",
+  "duration_s": 1.5,
+  "tags": "circle highlight"
+ },
+ {
+  "id": "underline-draw",
+  "title": "Underline Draw",
+  "group": "Callouts & UI",
+  "description": "A marker underline draws under on-screen text or a product name.",
+  "prompt": "Under [on-screen text / label], draw a marker underline: 12 px stroke, brand accent, slightly wavy path, drawn left to right in 10 frames with round caps.",
+  "duration_s": 1,
+  "tags": "underline draw"
+ },
+ {
+  "id": "confetti-burst",
+  "title": "Confetti Burst",
+  "group": "Text & graphics",
+  "description": "Confetti explodes for a win, launch or offer reveal.",
+  "prompt": "At [moment], fire a confetti burst: 80–120 pieces (rectangles and circles in the brand colours) from the bottom centre, physics with gravity and drag, 1.5 s, behind the text but in front of the background. Sound: sfx.cartoon-pop + sfx.success.",
+  "duration_s": 1.5,
+  "tags": "confetti burst"
+ },
+ {
+  "id": "hearts-float",
+  "title": "Floating Hearts",
+  "group": "Callouts & UI",
+  "description": "Hearts and likes float up like a live stream.",
+  "prompt": "During [section], float 12–20 hearts/likes up the right edge like a live stream: random sizes 40–80 px, sway ±20 px, fade out at y 400. Brand accent and white. Subtle sfx.like-tap on 3 of them only.",
+  "duration_s": 3,
+  "tags": "floating hearts"
+ },
+ {
+  "id": "magnifier-zoom",
+  "title": "Magnifier",
+  "group": "Zoom & motion",
+  "description": "A round magnifying lens zooms into a small detail.",
+  "prompt": "Show a magnifier on [detail]: a circular lens 420 px wide with a 6 px white ring and shadow, showing the area under it at 2.5× zoom, gliding in from off-screen over 12 frames to the detail, holding 1.5 s. Use the highest resolution source frame.",
+  "duration_s": 2,
+  "tags": "magnifier"
+ },
+ {
+  "id": "before-after-wipe",
+  "title": "Before/After Wipe",
+  "group": "Layout",
+  "description": "A handle wipes across to reveal the after shot over the before.",
+  "prompt": "Make a before/after reveal with [before clip] and [after clip] aligned: a vertical white handle line with a round grip moves from left to right over 1.2 s (ease in-out), revealing the after on the left side; labels 'BEFORE' and 'AFTER' in small caps. Match framing first. Sound: sfx.slide-in.",
+  "duration_s": 2,
+  "tags": "before/after wipe"
+ },
+ {
+  "id": "grid-collage",
+  "title": "Grid Collage",
+  "group": "Layout",
+  "description": "Shots tile into a 2×2 or 3×3 grid, then one expands.",
+  "prompt": "Build a grid collage from [clips]: tiles pop in one by one (scale 0.8 → 1.0, 3 frames apart) into a 3×3 grid with 8 px gutters, play together for 1 s, then the hero tile expands to full screen over 10 frames.",
+  "duration_s": 3,
+  "tags": "grid collage"
+ },
+ {
+  "id": "film-strip",
+  "title": "Film Strip",
+  "group": "Layout",
+  "description": "Photos scroll past on a film strip with sprocket holes.",
+  "prompt": "Show [photos] on a horizontal 35 mm film strip: dark strip with sprocket holes, frames 3:2, scrolling right-to-left at 220 px/s with a gentle 3° tilt; centre frame slightly brighter. Use for history or 'how we started' sections.",
+  "duration_s": 4,
+  "tags": "film strip"
+ },
+ {
+  "id": "polaroid-stack",
+  "title": "Polaroid Stack",
+  "group": "Text & graphics",
+  "description": "Photos drop as polaroids and stack up with captions.",
+  "prompt": "Drop [photos] as polaroids: white frame, thicker bottom with a handwritten caption (Kalam 40 px), each falls in from above with rotation settling at ±8°, overlapping into a stack, 10 frames apart, sfx.shutter on each.",
+  "duration_s": 3,
+  "tags": "polaroid stack"
+ },
+ {
+  "id": "parallax-photo",
+  "title": "2.5D Parallax Photo",
+  "group": "3D & cut-outs",
+  "description": "A still photo comes alive: subject and background move separately.",
+  "prompt": "Turn [photo] into a 2.5D parallax shot: cut the subject out with the person/product matte, inpaint the background, then move the background 3% and the subject 8% in the same direction over 4 s with a slight scale-up. Keep edges clean (2 px feather).",
+  "duration_s": 4,
+  "tags": "2.5d parallax photo"
+ },
+ {
+  "id": "background-swap",
+  "title": "Background Swap",
+  "group": "3D & cut-outs",
+  "description": "The background behind the speaker changes to a set, colour or scene.",
+  "prompt": "Replace the background behind the speaker in [section] using the person matte: [new background: brand colour gradient / blurred office / generated set]. Match light direction and colour temperature, add a soft edge light, 1–2 px feather, no halo. Check every 20th frame for edge errors and show me 3 stills.",
+  "duration_s": 0,
+  "tags": "background swap"
+ },
+ {
+  "id": "portrait-blur",
+  "title": "Portrait Blur",
+  "group": "3D & cut-outs",
+  "description": "Blur the background like a portrait-mode camera.",
+  "prompt": "Fake shallow depth of field on [shots]: keep the person matte sharp, blur the background 10–16 px with a soft depth falloff toward the edges, keep hair edges clean. Do not blur products the speaker holds.",
+  "duration_s": 0,
+  "tags": "portrait blur"
+ },
+ {
+  "id": "spotlight",
+  "title": "Spotlight",
+  "group": "Texture & light",
+  "description": "Everything darkens except a soft circle on the subject.",
+  "prompt": "At [moment], dim the frame to 45% brightness except a soft-edged circle (radius 300 px, 120 px feather) on the subject, tracking it. Transition in over 8 frames. Use sfx.low-impact.",
+  "duration_s": 2,
+  "tags": "spotlight"
+ },
+ {
+  "id": "light-sweep",
+  "title": "Shine Sweep",
+  "group": "Texture & light",
+  "description": "A glossy light streak sweeps across the product or logo.",
+  "prompt": "Add a shine sweep over [product / logo]: a soft white diagonal band (40° angle, 18% → 70% → 18% opacity) masked to the object, sweeping across in 14 frames. Once per reveal. Pair with sfx.glass-tink.",
+  "duration_s": 0.6,
+  "tags": "shine sweep"
+ },
+ {
+  "id": "rotating-badge",
+  "title": "Rotating Badge",
+  "group": "Callouts & UI",
+  "description": "A circular 'Limited offer' badge spins slowly in a corner.",
+  "prompt": "Add a circular badge in the top-right (inside safe zone): text on a circular path '{{OFFER}} • LIMITED •' 30 px weight 800 around a brand-accent disc, rotating 360° every 8 s; centre icon or %. Pops in with scale 0 → 1 in 8 frames.",
+  "duration_s": 5,
+  "tags": "rotating badge"
+ },
+ {
+  "id": "reviews-scroll",
+  "title": "Reviews Scroll",
+  "group": "Data & numbers",
+  "description": "Real review cards scroll upward with star ratings.",
+  "prompt": "Show real reviews I give you as cards (white, radius 24 px, 5 stars in #FFB800, name initial avatar, 2-line quote) scrolling upward at 120 px/s, 3 visible at once, slight depth blur on the top and bottom card. Never invent or edit review text.",
+  "duration_s": 4,
+  "tags": "reviews scroll"
+ },
+ {
+  "id": "location-pin",
+  "title": "Location Pin",
+  "group": "Data & numbers",
+  "description": "A map pin drops on your city with the address.",
+  "prompt": "Show where we are: a simplified map card of {{CITY}} (draw roads as lines, no copyrighted map tiles), a brand-accent pin drops in with a bounce and a pulse ring, address label slides out beside it. Sound: sfx.pop-low.",
+  "duration_s": 2.5,
+  "tags": "location pin"
+ },
+ {
+  "id": "step-timeline",
+  "title": "Step Timeline",
+  "group": "Callouts & UI",
+  "description": "Steps 1-2-3 light up on a timeline as you explain them.",
+  "prompt": "Show a vertical timeline on the left with the steps [list]: dots connected by a line that draws downward; each step's dot fills with the brand accent and its label appears on its spoken timestamp. Current step bold, done steps 60% opacity.",
+  "duration_s": 5,
+  "tags": "step timeline"
+ },
+ {
+  "id": "cursor-click",
+  "title": "Cursor Click",
+  "group": "Callouts & UI",
+  "description": "A mouse cursor moves and clicks in screen recordings, with a ripple.",
+  "prompt": "In the screen recording, add a large cursor (macOS style, 64 px) that eases between click points I mark, with a ripple ring on each click (scale 0 → 1.6, fade, 10 frames) and sfx.mouse-click. Zoom the recording 1.6× toward each click area.",
+  "duration_s": 0,
+  "tags": "cursor click"
+ },
+ {
+  "id": "lens-flare",
+  "title": "Lens Flare",
+  "group": "Texture & light",
+  "description": "A subtle anamorphic flare streaks across for premium moments.",
+  "prompt": "Add one subtle anamorphic lens flare on the product reveal: a horizontal blue-white streak plus 3 soft ghosts, moving 15% across the frame in 20 frames, screen blend at 60%. Not on faces.",
+  "duration_s": 0.8,
+  "tags": "lens flare"
+ },
+ {
+  "id": "dust-particles",
+  "title": "Floating Dust",
+  "group": "Texture & light",
+  "description": "Fine particles float in the light. Gives depth to static shots.",
+  "prompt": "Overlay floating dust particles on [static shots]: 60–90 tiny soft dots (1–4 px), slow random drift upward, depth-of-field blur on near ones, opacity 10–35%, brightest where the light comes from.",
+  "duration_s": 0,
+  "tags": "floating dust"
+ },
+ {
+  "id": "colour-pop",
+  "title": "Colour Pop",
+  "group": "Texture & light",
+  "description": "Everything turns black-and-white except the product colour.",
+  "prompt": "On the product hero shot, desaturate everything except the product's main hue (key the hue ±12°, keep skin out of it), transitioning from full colour over 10 frames. Hold 1.5 s, then return to colour.",
+  "duration_s": 2,
+  "tags": "colour pop"
+ },
+ {
+  "id": "duotone",
+  "title": "Duotone",
+  "group": "Texture & light",
+  "description": "The shot is mapped to two brand colours. Poster-style chapter openers.",
+  "prompt": "Make [shot] a duotone: map shadows to the dark brand colour and highlights to the brand accent (gradient map), contrast +15%, then fade to normal colour over 12 frames as the speaker starts talking.",
+  "duration_s": 1.5,
+  "tags": "duotone"
+ },
+ {
+  "id": "pixel-reveal",
+  "title": "Pixelate Reveal",
+  "group": "Transitions",
+  "description": "The next shot resolves from big pixels. Reveals and tech moments.",
+  "prompt": "Reveal [shot] from pixelation: block size 64 px → 32 → 16 → 8 → 1 over 10 frames, with sfx.digital-burst. Use once.",
+  "duration_s": 0.4,
+  "tags": "pixelate reveal"
+ },
+ {
+  "id": "rack-focus",
+  "title": "Rack Focus",
+  "group": "Zoom & motion",
+  "description": "Focus shifts from the foreground to the subject.",
+  "prompt": "Simulate a rack focus on [shot]: start with the foreground object sharp and the subject blurred 12 px, then over 16 frames blur the foreground and sharpen the subject, using the matte for separation. Sound: sfx.camera-focus.",
+  "duration_s": 0.6,
+  "tags": "rack focus"
+ },
+ {
+  "id": "film-grain",
+  "title": "Film Grain Overlay",
+  "group": "Texture & light",
+  "description": "Fine animated grain that makes digital footage feel filmic.",
+  "prompt": "Add animated film grain over the whole edit: monochrome grain, size 1.2, 5% for the clean look or 9% for film looks, new pattern every frame, overlay blend. Exclude it from logo end cards.",
+  "duration_s": 0,
+  "tags": "film grain overlay"
+ }
+]

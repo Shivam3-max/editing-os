@@ -1,0 +1,194 @@
+[
+ {
+  "id": "clean",
+  "title": "Clean",
+  "mood": "Bright, true-to-life, trustworthy. For clinics, D2C, tutorials and most ads.",
+  "prompt": "Grade the reel with the Clean look. Use the color-motion and media-use skills. First correct exposure (faces at 60–70% luminance, whites not clipped) and white balance to neutral. Contrast: gentle S-curve, +5%. Saturation: natural, about 0.98, with skin kept warm and true. Product colours must match the real pack exactly. No tint, no lifted blacks, grain 2%, vignette 10%. Apply it as one global layer on every shot and show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "group": "Natural",
+  "tags": "clean"
+ },
+ {
+  "id": "warm-desi",
+  "title": "Warm Desi",
+  "mood": "Golden, festive, family warmth. For festivals, food, weddings, sweets and ethnic wear.",
+  "prompt": "Grade the reel with the Warm Desi look. Correct exposure and skin first. Then: white balance warmer by about 300–500 K, highlights pushed gently toward gold, shadows slightly warm brown (not orange), saturation 1.05 on reds, oranges and yellows only, skin kept natural (not orange). Soft contrast, a warm soft-light overlay at 4–6% (rgba(255,180,90)), grain 3%, vignette 15%. Diyas, marigolds and fabrics should glow; faces should not. One global layer for every shot; show me before/after stills.",
+  "group": "Warm",
+  "tags": "warm desi"
+ },
+ {
+  "id": "teal-orange",
+  "title": "Teal-Orange",
+  "mood": "Punchy, modern, energetic. For gyms, streetwear, cars, nightlife and launches.",
+  "prompt": "Grade the reel with the Teal-Orange look. Correct exposure first. Then push shadows toward teal (hue around 190°) and keep highlights and skin warm, with skin protected so faces do not turn orange. Contrast +12%, saturation 1.05 overall but reduce greens and blues that are not teal. Sharpen slightly, grain 3%, vignette 18%. Check skin on the vectorscope skin line in 3 shots and show me before/after stills.",
+  "group": "Film",
+  "tags": "teal orange"
+ },
+ {
+  "id": "film",
+  "title": "Film",
+  "mood": "Soft, nostalgic, cinematic. For brand films, resorts, real estate and founder stories.",
+  "prompt": "Grade the reel with the Film look using the relytask-cinematic skill. Correct exposure first. Then: slightly lifted blacks (floor at about 4%), soft highlight roll-off, warm highlights and cool shadows (gentle split tone), saturation 0.92, a little halation glow around bright practicals, grain 4–5% with a fine film texture, vignette 18%. Optional 2.39:1 letterbox bars if I say so. Same look on every shot; show me 3 stills.",
+  "group": "Film",
+  "tags": "film"
+ },
+ {
+  "id": "moody",
+  "title": "Moody",
+  "mood": "Dark, premium, dramatic. For bars, luxury, watches, perfume and night shoots.",
+  "prompt": "Grade the reel with the Moody look. Expose faces correctly first (do not crush them). Then lower the background exposure by about 0.5–1 stop with a radial mask around the subject, deepen blacks (not pure #000), desaturate to 0.85 except for one accent colour from brand.json, cool the shadows slightly, keep highlights warm on skin and product. Contrast +15%, grain 4%, vignette 25%. Make sure text over dark areas stays readable. Show me before/after stills.",
+  "group": "Mood",
+  "tags": "moody"
+ },
+ {
+  "id": "pastel",
+  "title": "Pastel",
+  "mood": "Soft, airy, gentle. For skincare, bakeries, preschools, kids and bridal.",
+  "prompt": "Grade the reel with the Pastel look. Correct exposure, then brighten mids slightly, lift the blacks to a soft floor (about 6%), reduce contrast by 10%, desaturate strong colours to 0.85 while pushing pinks, peaches and mint slightly, and keep whites clean (not yellow). Skin soft and natural. Grain 2%, vignette 8%. Graphics should use the lighter tints of the brand colours. Show me before/after stills.",
+  "group": "Stylised",
+  "tags": "pastel"
+ },
+ {
+  "id": "mono",
+  "title": "Mono",
+  "mood": "Black and white with character. For documentary, archive, fashion editorials and serious messages.",
+  "prompt": "Grade the reel with the Mono look. Convert to black and white using a channel mix that keeps skin bright and separates the subject from the background (more red channel for skin). Contrast +15% with deep but not crushed blacks, grain 5%, vignette 20%. Optionally keep one brand accent colour only in graphics, never in the picture. Check that text and graphics remain readable. Show me 3 stills.",
+  "group": "Mood",
+  "tags": "mono"
+ },
+ {
+  "id": "neon",
+  "title": "Neon",
+  "mood": "Electric night colours. For DJs, gaming, tech, clubs and youth streetwear.",
+  "prompt": "Grade the reel with the Neon look. Correct exposure on faces first. Then push shadows toward deep blue-violet, boost magenta and cyan practicals (saturation 1.15 on those hues only), add a soft glow (bloom) to bright lights, keep skin readable and not purple. Contrast +12%, grain 3%, vignette 20%. Graphics in two neon accents from brand.json with a subtle glow. Show me before/after stills and check text contrast.",
+  "group": "Stylised",
+  "tags": "neon"
+ },
+ {
+  "id": "golden-hour",
+  "title": "Golden Hour",
+  "group": "Warm",
+  "mood": "Late-sun glow, soft and flattering. Real estate, weddings, lifestyle.",
+  "prompt": "Grade the reel with the Golden Hour look. Warm highlights toward amber (+10 on the orange axis in highlights only), lift shadows slightly with a hint of warmth, saturation 1.05, soft contrast, a gentle 8% glow on highlights. Keep whites slightly cream, not orange. Skin warm and natural. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "golden hour"
+ },
+ {
+  "id": "cool-blue",
+  "title": "Cool Clean Blue",
+  "group": "Cool",
+  "mood": "Crisp, cool and modern. Tech, SaaS, clinics, corporate.",
+  "prompt": "Grade the reel with the Cool Clean Blue look. Neutral skin, push shadows and midtones slightly toward cyan-blue (temperature −6), clean whites, contrast +8%, saturation 0.95 except blues 1.08. No green cast. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "cool clean blue"
+ },
+ {
+  "id": "vintage-70s",
+  "title": "Vintage 70s",
+  "group": "Film",
+  "mood": "Faded warm film with yellow highlights. Nostalgia and throwback.",
+  "prompt": "Grade the reel with the Vintage 70s look. Lift blacks to 8%, roll off highlights, highlights toward yellow, shadows toward brown-green, saturation 0.85 with oranges kept, grain 8%, slight halation on highlights, soft vignette 18%. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "vintage 70s"
+ },
+ {
+  "id": "kodak-warm",
+  "title": "Warm Film Stock",
+  "group": "Film",
+  "mood": "Rich warm film tones with deep reds. Food, cafes, travel.",
+  "prompt": "Grade the reel with the Warm Film Stock look. Emulate a warm negative stock: rich reds and oranges, slightly green-teal shadows, gentle S-curve, highlights soft with warm roll-off, grain 5%, halation 4% on bright edges. Skin glowing, not orange. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "warm film stock"
+ },
+ {
+  "id": "fuji-green",
+  "title": "Green Film Stock",
+  "group": "Film",
+  "mood": "Cool film greens and soft magenta skin. Fashion and street.",
+  "prompt": "Grade the reel with the Green Film Stock look. Emulate a cool film stock: greens shifted toward teal, skin slightly pink-magenta but natural, lifted shadows with a green tint, muted saturation 0.9, grain 5%. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "green film stock"
+ },
+ {
+  "id": "bleach-bypass",
+  "title": "Bleach Bypass",
+  "group": "Mood",
+  "mood": "Silvery, high-contrast, low saturation. Gritty and dramatic.",
+  "prompt": "Grade the reel with the Bleach Bypass look. Blend a high-contrast luminance layer at 45% over a desaturated (0.55) version, crush blacks slightly, keep highlights silvery, sharpen 10%. For serious, industrial or sports stories. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "bleach bypass"
+ },
+ {
+  "id": "cyberpunk",
+  "title": "Cyberpunk",
+  "group": "Stylised",
+  "mood": "Magenta and teal night city. Gaming, tech, nightlife.",
+  "prompt": "Grade the reel with the Cyberpunk look. Push shadows to deep teal-blue, highlights to magenta-pink, boost practical lights with bloom, saturation 1.2 on magenta and cyan only, contrast +15%. Skin kept readable with a mask. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "cyberpunk"
+ },
+ {
+  "id": "matte-faded",
+  "title": "Matte Faded",
+  "group": "Stylised",
+  "mood": "Flat, matte, airy. Instagram-aesthetic lifestyle and fashion.",
+  "prompt": "Grade the reel with the Matte Faded look. Lift blacks to 10% (matte), lower contrast −12%, saturation 0.85, a slight warm tint in highlights, no vignette. Keep the product colour accurate. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "matte faded"
+ },
+ {
+  "id": "high-key",
+  "title": "High Key Bright",
+  "group": "Natural",
+  "mood": "Bright, airy, almost white. Beauty, skincare, baby and wellness.",
+  "prompt": "Grade the reel with the High Key Bright look. Raise exposure so the background sits near 90% white without clipping skin, soft contrast, saturation 0.95, a faint pink-warm tint in highlights, shadows very soft. Check that white text still reads, else use dark text. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "high key bright"
+ },
+ {
+  "id": "noir",
+  "title": "Low Key Noir",
+  "group": "Mood",
+  "mood": "Dark black-and-white with hard light. Mystery and drama.",
+  "prompt": "Grade the reel with the Low Key Noir look. Convert to black and white with a red-filter mix (skin bright, skies dark), crush blacks, strong contrast +25%, heavy vignette 35%, grain 7%. Only one light source should read. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "low key noir"
+ },
+ {
+  "id": "sepia-old",
+  "title": "Old Photograph",
+  "group": "Film",
+  "mood": "Brown sepia with soft focus. History and 'how it started'.",
+  "prompt": "Grade the reel with the Old Photograph look. Desaturate fully, tint to sepia (shadows #3A2A1A, highlights #F1DDB8), soften 0.5 px, vignette 30%, dust and scratch overlay at 8%, gentle flicker 2%. For archive sections only. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "old photograph"
+ },
+ {
+  "id": "desert-orange",
+  "title": "Desert Orange",
+  "group": "Warm",
+  "mood": "Sun-baked oranges and teal skies. Travel and adventure.",
+  "prompt": "Grade the reel with the Desert Orange look. Push sand and skin toward warm orange, skies toward teal, contrast +12%, saturation 1.1 on oranges and teals only, haze lifted slightly in the far distance. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "desert orange"
+ },
+ {
+  "id": "forest-green",
+  "title": "Fresh Green",
+  "group": "Natural",
+  "mood": "Lush, fresh greens. Organic, ayurveda, farm and outdoors.",
+  "prompt": "Grade the reel with the Fresh Green look. Enhance greens toward a fresh yellow-green (not neon), keep skin neutral with a mask, gentle contrast, saturation 1.05 on greens, highlights clean white. No magenta cast. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "fresh green"
+ },
+ {
+  "id": "rose-gold",
+  "title": "Rose Gold",
+  "group": "Warm",
+  "mood": "Pink-gold warmth. Jewellery, beauty, weddings, gifting.",
+  "prompt": "Grade the reel with the Rose Gold look. Tint highlights toward rose-gold (warm pink), shadows soft brown, saturation 0.95, glow 6% on highlights and metallic surfaces, skin soft. Product metals must stay true to the real piece. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "rose gold"
+ },
+ {
+  "id": "ice-white",
+  "title": "Ice White",
+  "group": "Cool",
+  "mood": "Cold, bright, minimal. Premium tech, pharma, appliances.",
+  "prompt": "Grade the reel with the Ice White look. Cool white balance (−8), bright exposure, desaturate everything except blues slightly (0.85), clean contrast, crisp sharpening 10%. Keep skin from turning grey with a mask. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "ice white"
+ },
+ {
+  "id": "blue-hour",
+  "title": "Blue Hour",
+  "group": "Cool",
+  "mood": "Deep blue dusk with warm lights. Hotels, events, real estate at night.",
+  "prompt": "Grade the reel with the Blue Hour look. Push the sky and shadows into a deep blue (not purple), keep practical lights warm amber for contrast, lift midtones slightly, grain 3%. Hero for evening exteriors. Use the color-motion and media-use skills. First correct exposure and white balance on faces, then apply this as one global layer on every shot. Product colours must stay true to the real pack. Show me before/after stills of an A-roll, a B-roll and a product shot.",
+  "tags": "blue hour"
+ }
+]

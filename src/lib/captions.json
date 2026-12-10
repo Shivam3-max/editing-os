@@ -1,0 +1,338 @@
+[
+ {
+  "id": "word-pop",
+  "title": "Word Pop",
+  "description": "1–3 words at a time, each word pops on its spoken timestamp; one key word in the brand accent. The default for reels.",
+  "prompt": "Add word-pop captions with the remotion-captions skill. Re-transcribe the final audio with word timestamps ({{LANGUAGE}}, Hinglish in Roman script). Page 1–3 words at speech phrases. Font: caption font from brand.json (fallback Inter 800), 72 px, tracking −0.01em, line-height 1.1, white with a soft shadow (0 4px 24px rgba(0,0,0,.45)). Each word appears on its timestamp: scale 0.9 → 1.0 and opacity 0 → 1 in 4 frames, ease-out. Highlight one key word per page in the brand accent colour. Position y 1180–1300, inside the safe zone. Export an .srt too.",
+  "group": "Reels essentials",
+  "tags": "word pop"
+ },
+ {
+  "id": "stacked-keyword",
+  "title": "Stacked Keyword",
+  "description": "Small lead-in words on top, one huge key word below. For hooks and hero lines.",
+  "prompt": "Add stacked-keyword captions on the hook and the 4–6 most important lines; use word-pop everywhere else. Stack: lead-in words at 48 px, weight 400, 85% opacity; the key word below at 140 px, weight 800, in the brand accent colour, tracking −0.02em, line-height 0.95. The lead-in rises in (8 frames), then the key word slams in on its spoken timestamp (scale 1.12 → 1.0, 6 frames). Left-align at x = 96 px or centre if 3 words or fewer. Keep it under the chin and inside the safe zone.",
+  "group": "Bold & loud",
+  "tags": "stacked keyword"
+ },
+ {
+  "id": "karaoke",
+  "title": "Karaoke",
+  "description": "The whole line is visible; the current word lights up as it is spoken. For songs, podcasts and fast talkers.",
+  "prompt": "Add karaoke captions. Show the full phrase (up to 6 words, max 2 lines) at 64 px in white at 55% opacity; as each word is spoken, it turns 100% white with the brand accent underline or fill, timed to the word's start. Phrases change at sentence or breath breaks with a 4-frame fade. Frosted panel behind (blur 24 px, 1 px rgba(255,255,255,.25) border). Position y 1180–1320, safe zone respected.",
+  "group": "Reels essentials",
+  "tags": "karaoke"
+ },
+ {
+  "id": "frosted-box",
+  "title": "Frosted Box",
+  "description": "Words inside a soft frosted glass panel. Readable over any busy background.",
+  "prompt": "Add frosted-box captions: 1–4 words per page, 68 px heavy sans, inside a rounded panel (radius 24 px, padding 18 × 28 px) with backdrop blur 24 px, a 1 px rgba(255,255,255,.25) border and a slight dark tint (rgba(0,0,0,.25)). The panel scales 0.96 → 1.0 in 6 frames when a new page starts; words fade in on their timestamps. One key word in the brand accent. Keep the panel inside the safe zone and away from faces.",
+  "group": "Clean & premium",
+  "tags": "frosted box"
+ },
+ {
+  "id": "clean-subtitle",
+  "title": "Clean Subtitle",
+  "description": "Classic two-line subtitles in sentence case. For long talks, tutorials, LinkedIn and serious topics.",
+  "prompt": "Add clean-subtitle captions: sentence case, max 2 lines of 32 characters, 54–60 px medium-weight sans (Inter 600), white with a soft shadow, centred in the lower third above the safe zone (bottom edge at y = 1520). No word animation; each subtitle fades in 3 frames. Break lines at natural phrases, never leaving one word alone. Export .srt as well. Good for muted viewing.",
+  "group": "Clean & premium",
+  "tags": "clean subtitle"
+ },
+ {
+  "id": "caps-slam",
+  "title": "Caps Slam",
+  "description": "Condensed all-caps words slam in on the beat. For energy, offers, sports and fitness.",
+  "prompt": "Add caps-slam captions on hero lines: condensed display font from brand.json (fallback Anton or Bebas Neue), all caps, 150–180 px, tracking 0, line-height 0.92. Each word drops in at scale 1.2 → 1.0 with a 2-frame blur in 5 frames, exactly on its spoken timestamp, and a tiny 4 px camera-shake on the key word only. One word per page for big moments, up to 3 for others. Brand accent on the key word. Use word-pop for the rest of the speech.",
+  "group": "Bold & loud",
+  "tags": "caps slam"
+ },
+ {
+  "id": "serif-luxe",
+  "title": "Serif Luxe",
+  "description": "Elegant serif words that sink in softly. For premium, jewellery, bridal, hotels and cinematic styles.",
+  "prompt": "Add serif-luxe captions: a serif from brand.json (fallback Cormorant Garamond 600 or Fraunces 600), 76–90 px, tracking −0.02em, cream (#FFF8EA) with a soft shadow. Entrance is the sink: scale 1.04 → 1.0, blur 20 → 0 px, opacity 0 → 1 over 12 frames. Pages of 2–5 words, phrases held a little longer than normal. For key words, use italic instead of colour. Keep them sparse; skip captions on purely visual moments.",
+  "group": "Clean & premium",
+  "tags": "serif luxe"
+ },
+ {
+  "id": "typewriter",
+  "title": "Typewriter",
+  "description": "Characters type out one by one in a mono font. For documentary, dates, names and facts.",
+  "prompt": "Add typewriter captions for names, dates, places and facts (and for narration if I say so). Mono font (JetBrains Mono or IBM Plex Mono 500), 52–60 px, on a paper-coloured label or directly on the picture with a soft shadow. Type characters with irregular timing (2–5 frames per character) and a blinking cursor; finish typing before the narrator finishes the phrase. Soft key-click sound at low volume, not on every letter. Position as a lower third at x = 96 px.",
+  "group": "Story & documentary",
+  "tags": "typewriter"
+ },
+ {
+  "id": "bilingual",
+  "title": "Bilingual",
+  "description": "Hinglish or Hindi line with a small English line under it. For mixed-language audiences.",
+  "prompt": "Add bilingual captions: the main line in {{LANGUAGE}} (Hinglish in Roman script, or Devanagari with Mukta/Hind 700 if I ask) at 72 px, weight 800, with word-pop timing; under it the English meaning at 40 px, weight 500, 70% opacity, appearing with the whole phrase. Keep both lines inside the safe zone and align them on the same centre. Highlight only one word in the main line.",
+  "group": "Language",
+  "tags": "bilingual"
+ },
+ {
+  "id": "highlighter",
+  "title": "Highlighter",
+  "description": "A marker swipe paints behind the key word. For tips, education and explainers.",
+  "prompt": "Add highlighter captions: word-pop base style (68 px, dark text on light footage or white on dark), and on the one key word per page a highlighter bar in the brand accent at 80% opacity swipes in from left to right behind the word (scaleX 0 → 1, 8 frames, ease-out-expo, transform-origin left), slightly taller than the x-height and with a slightly rough edge. Use on max 1 word per page and not on every page.",
+  "group": "Fun & social",
+  "tags": "highlighter"
+ },
+ {
+  "id": "speaker-colour",
+  "title": "Speaker Colour",
+  "description": "Each speaker has their own caption colour. For podcasts, interviews and conversations.",
+  "prompt": "Add speaker-colour captions: transcribe with speaker labels, assign speaker A the brand primary colour and speaker B the brand accent (or white). Captions 1–3 words per page, 68 px heavy sans with a soft shadow; when the speaker changes, the new colour starts on the first word. With a stacked two-person layout, place each speaker's captions next to their own frame. Show a small name tag the first time each speaks.",
+  "group": "Story & documentary",
+  "tags": "speaker colour"
+ },
+ {
+  "id": "lower-third",
+  "title": "Lower Third Label",
+  "description": "Name and title labels plus a minimal caption line. For experts, interviews and corporate videos.",
+  "prompt": "Add lower-third labels and minimal captions. On a person's first appearance: name at 52 px weight 700 and role/area at 36 px weight 400, 85% opacity, on a frosted or brand-coloured bar at x = 96 px, y about 1420; a 2 px accent rule draws first (10 frames), then the text rises out of it; hold 3 s, exit in 8 frames. Speech captions: clean-subtitle above it. Never cover the face.",
+  "group": "Story & documentary",
+  "tags": "lower third"
+ },
+ {
+  "id": "tiktok-classic",
+  "title": "TikTok Classic",
+  "group": "Reels essentials",
+  "description": "White bold words with a thick black outline, 2–4 words at a time. Readable on any background.",
+  "prompt": "Add classic outlined captions with the remotion-captions skill. Re-transcribe the final audio with word timestamps ({{LANGUAGE}}, Hinglish in Roman script). 2–4 words per page, broken at natural phrases. Font: caption font from brand.json (fallback Inter 800), 70 px, white fill, 10 px black outline (paint-order stroke), no shadow. Words appear with their page (no per-word animation). Position y 1150–1280, centred. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "outline stroke white tiktok default"
+ },
+ {
+  "id": "creator-bold",
+  "title": "Creator Bold",
+  "group": "Bold & loud",
+  "description": "Huge heavy words, yellow on the key word, a 2° tilt and a hard drop shadow. The big-YouTuber look.",
+  "prompt": "Add creator-bold captions. Word timestamps from the final audio ({{LANGUAGE}}). 1–2 words per page. Font: a heavy display face (Anton, Archivo Black or brand.json heading), 96 px, uppercase, white with an 8 px black stroke and a hard shadow offset 0 8 px, no blur. One key word per page in #FFD400 (or the brand accent). Every page enters scale 1.25 → 1.0 in 3 frames with a ±2° random tilt. Add sfx.pop-low on the key words only. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "youtube big yellow heavy shadow"
+ },
+ {
+  "id": "big-yellow",
+  "title": "Big Yellow Keyword",
+  "group": "Bold & loud",
+  "description": "Uppercase white captions where money words and numbers turn yellow or green and grow 20%.",
+  "prompt": "Add keyword-colour captions. Transcribe the final audio with word timestamps. 2–3 words per page, uppercase, Montserrat 900 (or brand heading), 78 px, white with a 6 px black stroke. Colour rules: numbers, prices and results in #FFD400 at 1.2× size; positive outcome words (free, profit, save, results) in #22C55E; never more than one coloured word per page. Pop-in 0.92 → 1.0 in 3 frames. Position y 1150–1300. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "numbers money highlight green"
+ },
+ {
+  "id": "outline-pop",
+  "title": "Outline Pop",
+  "group": "Bold & loud",
+  "description": "Hollow outlined words; the spoken word fills with colour as it is said.",
+  "prompt": "Add outline-pop captions. Word timestamps from the final audio. 2–3 words per page, uppercase, 84 px, weight 900. Unspoken words are hollow: transparent fill with a 3 px white stroke. The current word fills with the brand accent from brand.json in 3 frames and stays filled. Light shadow 0 4px 16px rgba(0,0,0,.4) for legibility. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "hollow stroke fill"
+ },
+ {
+  "id": "bounce-in",
+  "title": "Bounce In",
+  "group": "Fun & social",
+  "description": "Each word drops in with a springy bounce. Playful and energetic.",
+  "prompt": "Add bounce-in captions. Word timestamps from the final audio ({{LANGUAGE}}). 1–3 words per page, 74 px, weight 800, white with a soft shadow. Each word enters on its timestamp from y −40 px with a spring (damping 10, stiffness 180, about 8 frames to settle, one small overshoot). Key word in the brand accent. Do not bounce more than one word at a time. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "spring playful bounce"
+ },
+ {
+  "id": "blur-reveal",
+  "title": "Blur Reveal",
+  "group": "Clean & premium",
+  "description": "Words sharpen out of a soft blur. Calm, premium, great for skincare and wellness.",
+  "prompt": "Add blur-reveal captions. Phrase-level timing (one short line per page, max 5 words). Font: brand.json body font weight 500, 54 px, white at 95%. Each page enters from blur(14px) and opacity 0 to sharp in 10 frames with ease-out, and leaves with opacity only (6 frames). No outline, light shadow only. Position lower third, y about 1250. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "soft calm wellness premium"
+ },
+ {
+  "id": "gradient-fill",
+  "title": "Gradient Fill",
+  "group": "Fun & social",
+  "description": "Words filled with a brand-colour gradient that slowly shifts.",
+  "prompt": "Add gradient captions. 2–3 words per page, 80 px, weight 900. Fill: a linear gradient between the two brand colours in brand.json, animated so the gradient position drifts 30% across each page. Add a 4 px dark stroke if the background is busy. Pop-in 0.9 → 1.0 in 4 frames. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "gradient colour brand"
+ },
+ {
+  "id": "boxed-white",
+  "title": "White Box",
+  "group": "Reels essentials",
+  "description": "Black text on rounded white boxes, one box per line. The cleanest choice on busy footage.",
+  "prompt": "Add boxed captions. Phrase-level pages, max 2 lines of 4 words. Each line sits on its own rounded rectangle: white (#FFFFFF) at 96%, radius 18 px, padding 10 × 20 px; text #111 weight 700, 50 px. Boxes hug each line (box-decoration clone), centred, 8 px apart. Enter: boxes scale-x 0 → 1 from the left in 5 frames, then text fades in. Position y 1200–1350. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "box white background busy"
+ },
+ {
+  "id": "minimal-lowercase",
+  "title": "Minimal Lowercase",
+  "group": "Clean & premium",
+  "description": "Small, quiet lowercase captions. For aesthetic, lifestyle and founder vlogs.",
+  "prompt": "Add minimal captions. Phrase-level, max 6 words per line, all lowercase, brand.json body font weight 500, 40 px, white at 90%, letter-spacing 0.01em, shadow 0 2px 10px rgba(0,0,0,.35). Fade in 6 frames, out 6 frames. Position y 1500, centred. No highlights, no emojis. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "aesthetic vlog quiet small"
+ },
+ {
+  "id": "handwritten",
+  "title": "Handwritten Note",
+  "group": "Fun & social",
+  "description": "Marker-style handwriting for asides and notes, written on stroke by stroke.",
+  "prompt": "Use a handwritten font (Kalam or Caveat 700, 64 px, white or brand accent) for 2–4 short asides only (not for all speech). Each note writes on left to right with a mask over 12–18 frames, tilted −3° to −6°, with a hand-drawn arrow (SVG path, stroke-dashoffset draw) pointing at what it describes. Add sfx.pen-scribble at low volume. Keep word-pop captions for the speech. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "marker note arrow aside"
+ },
+ {
+  "id": "news-ticker",
+  "title": "News Ticker",
+  "group": "Story & documentary",
+  "description": "A scrolling ticker bar at the bottom, like a news channel. Great for breaking-news ads.",
+  "prompt": "Add a news ticker: a bar at y 1600–1680, full width, brand accent background with a black 'BREAKING' label block on the left (weight 900, 34 px). The ticker text (36 px, weight 700, white) scrolls right-to-left at 160 px/s and repeats the key claims and the offer {{OFFER}}. Keep spoken captions above it at y 1250. Use only true claims I gave you. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "breaking news ticker bar"
+ },
+ {
+  "id": "quote-card",
+  "title": "Quote Card",
+  "group": "Story & documentary",
+  "description": "Big serif quote marks and one strong line. For testimonials and founder quotes.",
+  "prompt": "For the 1–3 strongest lines (testimonials or founder quotes), show a quote card: oversized serif quote mark (180 px, brand accent, 60% opacity) top-left, the line in a serif (Playfair Display or Georgia) 62 px italic, white, max 3 lines, and the speaker name in small caps 30 px below. Card fades in over 10 frames with a 20 px rise. Hold for the full line, then fade. Use exact words only. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "testimonial quote serif review"
+ },
+ {
+  "id": "emoji-pop",
+  "title": "Emoji Pop",
+  "group": "Fun & social",
+  "description": "Captions with a relevant emoji popping beside key words.",
+  "prompt": "Add word-pop captions and, on 4–6 key words only, pop a matching emoji (Apple/Noto style, 96 px) next to the word: scale 0 → 1.15 → 1.0 in 6 frames with sfx.pop-high. Choose literal emojis (🔥 for hot, 💸 for money, ✅ for done). Never more than one emoji on screen. Do not use flags or faces that could offend. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "emoji fun social"
+ },
+ {
+  "id": "split-colour",
+  "title": "Two-Tone",
+  "group": "Bold & loud",
+  "description": "Alternate words in white and the brand accent for rhythm.",
+  "prompt": "Add two-tone captions. 2–4 words per page, uppercase, 76 px, weight 900. Words alternate white and the brand accent from brand.json, starting with white on each page. Small 4 px dark stroke. Each word pops on its timestamp (0.9 → 1.0, 3 frames). Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "alternate colour rhythm"
+ },
+ {
+  "id": "underline-sweep",
+  "title": "Underline Sweep",
+  "group": "Clean & premium",
+  "description": "Clean captions where the key word gets an accent underline that sweeps in.",
+  "prompt": "Add clean sentence captions (max 6 words, 58 px, weight 700, white). On one key word per line, draw an underline in the brand accent: height 8 px, 4 px under the baseline, sweeping left to right in 8 frames starting on the word's timestamp. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "underline accent sweep"
+ },
+ {
+  "id": "glitch-text",
+  "title": "Glitch Text",
+  "group": "Bold & loud",
+  "description": "Words flicker in with an RGB split. For tech, gaming and edgy brands.",
+  "prompt": "Add glitch captions. 1–3 words per page, uppercase, mono or condensed font 78 px weight 800. Each page enters with a 6-frame glitch: red and cyan copies offset ±6 px horizontally, 2 slice displacements, then settles to white. Add sfx.glitch-short on page changes, max one every 2 s. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "rgb tech gaming"
+ },
+ {
+  "id": "retro-80s",
+  "title": "Retro 80s",
+  "group": "Fun & social",
+  "description": "Chrome-gradient italic words with a neon underglow. Nostalgic and loud.",
+  "prompt": "Add retro captions: italic heavy display font 84 px, fill a chrome gradient (#FFFFFF → #9AD7FF → #2B2D7C at the midline → #FF8AD8), 3 px dark-blue stroke, and a magenta glow (0 0 24px #FF2EA6). 1–2 words per page, slam-in from scale 1.3. Optional retro grid floor behind titles only. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "80s chrome neon retro"
+ },
+ {
+  "id": "sticker-labels",
+  "title": "Sticker Labels",
+  "group": "Fun & social",
+  "description": "Words on tilted sticker tags with a white border. Fun UGC energy.",
+  "prompt": "Add sticker captions. 1–3 words per page on a rounded sticker: brand accent fill, 6 px white border, soft shadow, radius 14 px, text 60 px weight 900 white. Each sticker enters with a slap: scale 1.3 → 1.0 and rotation −8° → random ±4° in 5 frames, with sfx.pop. Alternate sticker colours between the two brand colours. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "sticker tag ugc"
+ },
+ {
+  "id": "condensed-tall",
+  "title": "Condensed Tall",
+  "group": "Story & documentary",
+  "description": "Tall condensed capitals, tightly tracked. Documentary and fashion films.",
+  "prompt": "Add condensed captions: Oswald or Bebas Neue 104 px, uppercase, white, tracking 0.02em, line-height 0.95. 1–3 words per page, centred at y 900–1100 for statements and y 1250 for speech. Hard cut in, no animation, 1 frame fade out. Key word in the brand accent. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "documentary fashion tall"
+ },
+ {
+  "id": "doc-lower",
+  "title": "Documentary Lower",
+  "group": "Story & documentary",
+  "description": "Small caps captions with a thin rule. Serious and credible.",
+  "prompt": "Add documentary captions: small-caps serif or Inter 600, 40 px, white at 92%, tracking 0.08em, a 1 px white rule 40 px wide above the line. Phrase-level timing, max 7 words. Fade in 8 frames. Position bottom-left at x 96, y 1480. Dates and places in mono 30 px above the rule when relevant. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "documentary serious small caps"
+ },
+ {
+  "id": "chat-bubbles",
+  "title": "Chat Bubbles",
+  "group": "Fun & social",
+  "description": "Speech shown as WhatsApp-style chat bubbles that stack up.",
+  "prompt": "Show the dialogue as chat bubbles: incoming bubbles left (white, #111 text), outgoing right (brand accent, white text), 44 px weight 600, radius 26 px, max width 760 px, a small tail. Each bubble slides up 30 px and fades in over 6 frames with sfx.message-received / sfx.message-sent. Keep max 4 bubbles on screen; older ones scroll up. Use the exact spoken words. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "whatsapp chat dm conversation"
+ },
+ {
+  "id": "vertical-stack",
+  "title": "Vertical Stack",
+  "group": "Bold & loud",
+  "description": "One word per line, stacked and left-aligned. Poster-like statements.",
+  "prompt": "For hook lines and statements, stack one word per line, left-aligned at x 96, 110 px weight 900, uppercase, line-height 0.9, white; the last word in the brand accent. Each line enters from x −40 px in 4 frames, 3 frames apart. Use normal word-pop for the rest of the speech. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "stack poster statement"
+ },
+ {
+  "id": "wave-text",
+  "title": "Wave Text",
+  "group": "Fun & social",
+  "description": "Letters ride a gentle wave as each word is spoken.",
+  "prompt": "Add wave captions: 2–3 words per page, 72 px weight 800, white with a soft shadow. Each letter of the current word moves on a sine wave (amplitude 8 px, phase offset 0.35 per letter, 1.2 s period) while it is being spoken, then settles. Key word in the brand accent. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "wave playful letters"
+ },
+ {
+  "id": "shadow-3d",
+  "title": "3D Shadow",
+  "group": "Bold & loud",
+  "description": "Chunky words with a hard extruded shadow. Bold retail and offer reels.",
+  "prompt": "Add 3D-extruded captions: 88 px weight 900 uppercase, white fill, extrusion built from 8 stacked text shadows (1 px steps down-right) in the darker brand colour, plus a soft ground shadow. 1–2 words per page, pop-in from 0.85 in 4 frames. Prices and offers get the brand accent fill. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "3d extrude retail offer"
+ },
+ {
+  "id": "dynamic-scale",
+  "title": "Dynamic Scale",
+  "group": "Reels essentials",
+  "description": "Words grow or shrink with how hard they are spoken. Feels alive.",
+  "prompt": "Add dynamic-scale captions. Measure the loudness of each word from the final audio. 2–4 words per page, base 62 px weight 800, white. Scale each word between 0.85× and 1.35× by its relative loudness; the loudest word per page gets the brand accent. Pop-in 3 frames. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "loudness emphasis size"
+ },
+ {
+  "id": "cinema-subs",
+  "title": "Cinema Subtitles",
+  "group": "Clean & premium",
+  "description": "Film-style subtitles in soft yellow-white under letterbox bars.",
+  "prompt": "Add cinema subtitles: add 2.39:1 letterbox bars only if the edit is cinematic; subtitles in a clean sans 40 px weight 500, colour #FFF6D5, 2 px dark outline, centred inside the bottom bar or at y 1560, max 2 lines of 38 characters, sentence-level timing with 2-frame gaps. No animation. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "film subtitles letterbox"
+ },
+ {
+  "id": "podcast-two-line",
+  "title": "Podcast Two-Line",
+  "group": "Story & documentary",
+  "description": "Two-line podcast captions with the active word highlighted. For clips and interviews.",
+  "prompt": "Add podcast captions: two lines, max 7 words each, 52 px weight 700, white at 70%; the word being spoken turns 100% white and gets a brand-accent rounded highlight behind it (radius 10 px). Speaker name label 26 px mono above when the speaker changes. Position y 1300–1450. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "podcast interview clip"
+ },
+ {
+  "id": "hindi-devanagari",
+  "title": "Hindi Devanagari",
+  "group": "Language",
+  "description": "Full Devanagari captions with a font that renders conjuncts correctly.",
+  "prompt": "Add Hindi captions in Devanagari. Transcribe with the large Whisper model, language hi; ask me before changing any spelling. Font: Noto Sans Devanagari or Mukta 700, 64 px, white with a 6 px dark outline (check matras and conjuncts render correctly). 2–4 words per page, word-pop timing, key word in the brand accent. Show me 3 stills to check spelling. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "hindi devanagari language"
+ },
+ {
+  "id": "price-callout",
+  "title": "Price Callout",
+  "group": "Bold & loud",
+  "description": "Prices and numbers jump out huge with ₹, the rest stays small.",
+  "prompt": "Whenever a price, number or percentage is spoken, show it big: 180 px weight 900, brand accent, with ₹ or % at 60% size, slam-in from 1.4 → 1.0 in 4 frames with sfx.price-ding, hold 1.2 s centred at y 800. Everything else uses word-pop captions. Use only numbers I gave you; if a number is unclear, ask. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "price number rupee offer"
+ },
+ {
+  "id": "neon-glow",
+  "title": "Neon Glow",
+  "group": "Fun & social",
+  "description": "Glowing neon-sign words that flicker on. Night, nightlife and cafe brands.",
+  "prompt": "Add neon captions: 1–3 words per page, rounded or script font 76 px, colour from brand.json (or #FF4FD8 / #4FE3FF), with a layered glow (0 0 8px, 0 0 24px, 0 0 48px in the same colour). Each page flickers on (on-off-on over 6 frames). Dark scenes only; on bright scenes add a 40% dark pill behind. Keep inside the safe zone (top 220 px, bottom 380 px, right 140 px clear) and never over a face or the product.",
+  "tags": "neon glow night cafe"
+ }
+]

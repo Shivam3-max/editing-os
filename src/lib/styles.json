@@ -1,0 +1,306 @@
+[
+ {
+  "id": "kinetic",
+  "title": "Kinetic",
+  "tagline": "Words that move with the voice: slams, pops and mask reveals that make every line hit.",
+  "best_for": [
+   "Talking-head ads",
+   "Offers and launches",
+   "Hook-heavy reels",
+   "Tips with 3–5 points"
+  ],
+  "time_saved": {
+   "with_os": "20–30 min",
+   "manual": "2–3 hours"
+  },
+  "look": "Clean or teal-orange; high contrast, brand accent on key words only.",
+  "captions": "word-pop for speech, caps-slam for the 3–5 hero lines, stacked-keyword for the hook.",
+  "music": "Punchy 110–128 BPM with clear downbeats; one drop at the product reveal.",
+  "prompt": "Edit a {{DURATION}} 9:16 kinetic-typography reel for {{BRAND}} about {{PRODUCT}}, for {{AUDIENCE}} in {{CITY}}. Use the relytask-kinetic skill, the beat-sync-editing skill and brand.json. Footage: {{FOOTAGE}}. Language: {{LANGUAGE}} (Hinglish in Roman script).\n\nPlan first:\n1. Transcribe with word timestamps, cut fillers and pauses, and write work/<slug>/EDIT-PLAN.md with the beats: hook (0–3 s), 2–3 points, proof, offer {{OFFER}}, CTA {{CTA}}.\n2. Pick 3–5 hero lines (the hook, each key benefit, the offer). Everything else is normal captions.\n\nType system:\n3. Two families from brand.json: a condensed display (Anton/Bebas/Oswald style) for hero lines at 140–180 px, a heavy sans (Inter/Manrope 800) for captions at 64–80 px. Accent colour on one word per page only.\n4. Hero lines use caps-slam: each word drops in at 1.15× and settles to 1.0 in 6 frames on its exact audio timestamp, with a 2–3 frame stagger. Hold each line words × 7 + 12 frames.\n5. One hero moment uses words-behind-subject (person cut-out in front of the word, under 30% overlap with the head).\n6. One mask-reveal: a 2 px accent rule draws from the centre, then the line rises out of it.\n\nEdit:\n7. New picture every 1.5–2.5 s. Hide jump cuts with punch-zooms that alternate 100% and 115%. Hard cuts on beats (frames per beat = 1800 ÷ BPM).\n8. Background behind type-only moments: a subtle motion-background in brand colours, never a flat gradient behind the presenter.\n9. Sound: a soft pop per hero word group, one stamp on the offer, no whooshes on cuts.\n\nFinish:\n10. Global grade, 3% grain, safe zones (top 220, bottom 380, right 140 px clear), CTA card + 1.5–2 s end card.\n11. Mix to −14 LUFS, export to EXPORT/{{BRAND}}/, and show me frame grabs of every hero line.",
+  "steps": [
+   "Show me the EDIT-PLAN with the 3–5 hero lines marked before you animate anything.",
+   "Render stills of each hero line at its fully-settled frame.",
+   "Tighten: any hero line that is not on its spoken word by ±2 frames, fix it.",
+   "Swap the hook for hook B from the plan and export both versions.",
+   "Mix, export and give me the loudness report."
+  ]
+ },
+ {
+  "id": "cinematic",
+  "title": "Cinematic",
+  "tagline": "Film-look storytelling: letterbox, slow push-ins, grade, light and sound that feel expensive.",
+  "best_for": [
+   "Brand films",
+   "Premium products",
+   "Hotels, resorts, real estate",
+   "Founder stories"
+  ],
+  "time_saved": {
+   "with_os": "30–45 min",
+   "manual": "4–5 hours"
+  },
+  "look": "Film or moody; soft contrast roll-off, warm highlights, 4% grain, optional 2.39:1 letterbox bars.",
+  "captions": "serif-luxe, small and sparse; title cards instead of full captions where possible.",
+  "music": "Ambient or orchestral build, 70–95 BPM, swells on reveals; real location sound underneath.",
+  "prompt": "Edit a {{DURATION}} cinematic reel for {{BRAND}} using the relytask-cinematic skill, shot-composition and color-motion skills, and brand.json. Footage: {{FOOTAGE}}. Audience: {{AUDIENCE}}. Format 9:16 (also give me a 16:9 master if the footage allows).\n\nStory:\n1. Write a 3-act structure in work/<slug>/EDIT-PLAN.md: arrive (atmosphere, 25%), discover (details and people, 50%), feel (the payoff and {{PRODUCT}}, 25%). If there is voice-over, keep lines short and spaced; let pictures breathe.\n2. Open on texture, not a logo: light through a window, steam, hands, a wide establishing shot with movement.\n\nPicture:\n3. Choose the best 2–4 s of each clip with smooth camera movement; no shaky handheld unless it is intentional. Add a slow push (100% → 106%) to static shots.\n4. Shot rhythm: wide → medium → detail → reaction, then repeat with variation. No shot repeats.\n5. Use speed-ramp once (real-time → 50% slow-motion on a key action) and light-leak at most twice, at act changes.\n6. Optional letterbox bars for the film feel, but keep captions and titles inside the visible picture.\n\nColour:\n7. Correct exposure and skin first, then the “film” look from looks.json: lifted blacks slightly, warm highlights, cool shadows, gentle halation on practicals, 4% grain, 18% vignette. One look for every shot.\n\nType:\n8. Title cards in serif-luxe: small caps kicker with +0.18em tracking, a serif title at 110–140 px, sink entrance (scale 1.04 → 1.0 and blur 20 → 0 over 12 frames). Max 4 title cards.\n\nSound:\n9. Build ambience first (room tone, birds, city, fabric), then music that swells into the final reveal. Pause music for 10–15 frames before the key line.\n10. End on {{PRODUCT}} or the place, then a quiet logo end card with {{CTA}}. Mix −14 LUFS, export to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "Show me the 3-act plan and the 12 best shots you picked, with timecodes.",
+   "Render 3 stills (opening, middle, end) in the film look before rendering the whole video.",
+   "The music feels too loud; let the location sound lead in act 1.",
+   "Make a 16:9 master and a 9:16 cut from the same timeline.",
+   "Mix, export and report loudness."
+  ]
+ },
+ {
+  "id": "documentary",
+  "title": "Documentary",
+  "tagline": "Narrated explainer: archive photos, maps, timelines, newspaper cut-outs and a calm voice.",
+  "best_for": [
+   "Brand history",
+   "Founder journeys",
+   "Explainers about an industry",
+   "Long-form YouTube"
+  ],
+  "time_saved": {
+   "with_os": "45–60 min",
+   "manual": "6–8 hours"
+  },
+  "look": "Mono or film for archive, natural colour for present-day; paper texture boards, soft vignette.",
+  "captions": "typewriter lower thirds for names and dates, clean-subtitle for narration.",
+  "music": "Low, steady score 70–90 BPM, or none; sound effects for stamps, paper and map lines carry the rhythm.",
+  "prompt": "Make a {{DURATION}} documentary-style explainer for {{BRAND}}. Use the relytask-documentary skill and the cinematic-film skill (one continuous camera over one designed world), plus brand.json. Topic: [the story, e.g. how {{BRAND}} started / how {{PRODUCT}} is made]. Audience: {{AUDIENCE}}. Language: {{LANGUAGE}}. Material: {{FOOTAGE}} (old photos, documents, clips, voice notes).\n\nStory first:\n1. Write the narration as short lines (8–14 words each), in story order: a cold-open hook line, the before, the turning point, the work, the result today, and what it means for the viewer. Time only moves forward after the opening.\n2. Use only facts I give you or that are in the material. Mark anything uncertain as [CHECK]. No made-up dates, numbers or quotes.\n3. Make a beat table: line | the one thing on screen (photo, document, map, number, clip) | the word the hit lands on.\n\nVoice:\n4. Use my recorded narration if it exists; otherwise make a scratch voice with TTS so the timing is right, and tell me where to re-record.\n\nWorld and camera:\n5. Lay every photo, card, clipping and map on one board. The camera glides between them; one hero item per line, everything else dimmed.\n6. Photos: ken-burns with slow push and drift; old photos graded consistently (mono or sepia). Documents: newspaper-cutout or typewriter-text reveals. Places: map-route lines drawing on the narrator's word. Figures I have given: number-counter landing on the spoken number.\n7. Stamps, highlights and circles land exactly on the narrator's word.\n\nFinish:\n8. Sound: paper, stamp and pen effects, a low score ducked well under the voice, room tone. Captions: clean-subtitle for narration, typewriter lower thirds for names, places and years.\n9. End with today: present-day footage of {{BRAND}}, then {{CTA}} on a calm end card. Mix −14 LUFS; export 9:16 and 16:9 to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "Show me the narration script and beat table only; do not build yet.",
+   "Make a scratch TTS voice and a stills contact sheet of the first 30 s.",
+   "Replace the scratch voice with my recording in RAW/ and re-time every hit.",
+   "Add sound effects for every stamp, highlight and map line, then the score.",
+   "Render 16:9 and 9:16, mix, export and list the image credits."
+  ]
+ },
+ {
+  "id": "talking-head",
+  "title": "Talking head",
+  "tagline": "One person, one camera, made gripping with punch-ins, B-roll and clean captions.",
+  "best_for": [
+   "Coaches and experts",
+   "Doctors, CAs, lawyers (awareness)",
+   "Founders",
+   "Daily tips"
+  ],
+  "time_saved": {
+   "with_os": "20–30 min",
+   "manual": "2–3 hours"
+  },
+  "look": "Clean or warm-desi; correct skin first, soft background, gentle vignette.",
+  "captions": "word-pop or karaoke, one highlighted word per page.",
+  "music": "Light, low groove 90–110 BPM well under the voice, or none for serious topics.",
+  "prompt": "Edit a {{DURATION}} 9:16 talking-head reel for {{BRAND}}. Use the relytask-house-style and relytask-kinetic skills and brand.json. Footage: {{FOOTAGE}} (me speaking to camera). Audience: {{AUDIENCE}}. Language: {{LANGUAGE}}.\n\n1. Transcribe with word timestamps. Keep the best take of each line, then cut every filler (umm, toh, basically), breath and pause over 0.35 s, keeping a 6–12 frame pause before the key line.\n2. Hook: start on the strongest sentence, even if I said it later. No “hello friends”. The topic must be clear by 2 s.\n3. Framing: alternate wide (100%) and tight (115%) on every jump cut so the scale changes each time; add a slow push (100 → 104%) in longer shots. Keep my eyes on the upper third line.\n4. Every 2–3 s something changes: a punch-in, a B-roll insert, a graphic or a title. A-roll never sits unchanged for more than 3 s.\n5. B-roll: for each point, show what I am talking about (our place, our work, screen recordings), with my voice continuing over it (L-cut). Keep a picture-in-picture of my face when B-roll runs longer than 3 s.\n6. Captions: word-pop, under the chin (y 1180–1300), one highlighted word per page in the brand accent.\n7. Up to 3 simple graphics: a numbered point card, a highlight-box or an arrow-callout, all in the brand fonts.\n8. Background: if it is a plain wall, add a soft vignette and slight blur; if I used a green screen, composite me into a believable, softly blurred space that matches my light direction.\n9. End: CTA {{CTA}} spoken and shown, offer {{OFFER}} if any, 1.5 s logo end card. Mix −14 LUFS, export to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "Show me the cut transcript with removed parts struck out before rendering.",
+   "Pick 3 alternative opening lines from my footage and render 3 hook versions.",
+   "Add B-roll at every point where I mention a thing we can show.",
+   "Captions: fix spellings of names and terms, then render.",
+   "Mix, export, and give me the 30 s and 15 s versions."
+  ]
+ },
+ {
+  "id": "ugc-ad",
+  "title": "UGC ad",
+  "tagline": "Native, phone-shot creator style that looks like a recommendation, not an ad.",
+  "best_for": [
+   "D2C products",
+   "Apps",
+   "Local services",
+   "Meta and Instagram ads"
+  ],
+  "time_saved": {
+   "with_os": "20–30 min",
+   "manual": "2–3 hours"
+  },
+  "look": "Clean, slightly warm, natural phone look; no heavy grade, no letterbox.",
+  "captions": "word-pop or frosted-box, native-feeling font, minimal animation.",
+  "music": "Trending-feel but licensed track at 100–120 BPM, low; or just room sound.",
+  "prompt": "Edit a {{DURATION}} UGC-style ad for {{BRAND}}'s {{PRODUCT}}. Use the ad-creative skill, the relytask-house-style skill and brand.json. Footage: {{FOOTAGE}} (creator filmed on a phone). Audience: {{AUDIENCE}}. Language: {{LANGUAGE}}.\n\nIt must look like a real person's post, not a polished commercial.\n\n1. Structure (scale to {{DURATION}}): hook 0–3 s (problem or reaction), story 3–10 s (what was wrong before), product in use 10–20 s (unboxing, applying, using, result), honest reason to buy 20–25 s, CTA last 3–5 s.\n2. Show {{PRODUCT}} in hand by 3 s. Use the creator's natural reactions; keep a laugh or a pause if it feels real.\n3. Cut tight but not robotic: remove fillers, keep the creator's voice and tone. Jump cuts with small punch-ins (100% → 110%).\n4. Inserts: close-ups of the product, texture, packaging, the app screen in a phone-mockup, the delivery box. 1.5–2.5 s each.\n5. Captions: word-pop in a clean sans with a soft shadow; one highlighted word per page; no heavy brand fonts.\n6. Text overlays only for the hook (max 6 words) and the offer.\n7. Grade lightly: clean look, true skin, true product colour. No film look, no letterbox.\n8. Do not invent claims or reviews. Use only what the creator actually says; if they mention a result, keep it as their experience (“for me…”).\n9. CTA: the creator says {{CTA}}; on screen {{OFFER}} as a simple card in the brand colour. No long logo end card; 1 s logo at most.\n10. Make 3 hook versions (different first 3 s, same body) for testing. Mix −14 LUFS, export all to EXPORT/{{BRAND}}/ with _H1/_H2/_H3.",
+  "steps": [
+   "Show me the 3 hook options as 5 s previews.",
+   "Add product close-up inserts at every mention of {{PRODUCT}}.",
+   "It looks too polished; remove the grade and use the native caption style.",
+   "Export 9:16 plus 4:5 versions of all 3 hooks."
+  ]
+ },
+ {
+  "id": "product-3d",
+  "title": "Product 3D",
+  "tagline": "Your product rendered or composited in 3D: spins, explodes, floats and lands on a beat.",
+  "best_for": [
+   "D2C launches",
+   "Electronics",
+   "Packaging and bottles",
+   "Jewellery and watches"
+  ],
+  "time_saved": {
+   "with_os": "40–60 min",
+   "manual": "6–10 hours"
+  },
+  "look": "Clean studio or moody dark with rim light; product colours exactly true.",
+  "captions": "caps-slam for feature words, kicker + headline cards; few captions.",
+  "music": "Modern electronic 100–120 BPM with hits on feature reveals.",
+  "prompt": "Make a {{DURATION}} 9:16 product reel for {{BRAND}}'s {{PRODUCT}} with 3D motion. Use the remotion-best-practices skill (three / React Three Fiber), motion-art-direction and animation-principles, plus brand.json. Material: {{FOOTAGE}} (product photos from several angles, a 3D model if I have one, and any real footage).\n\n1. Decide the method and tell me: (a) a real 3D model (GLB/OBJ) in three.js, (b) a 2.5D build from cut-out photos (front, side, back) with depth layers and parallax, or (c) a simple extruded box/bottle with my label texture. Use the most faithful option for my material. Never change the product's shape, label or colours.\n2. Storyboard 5–7 beats: reveal from darkness or a seamless, a slow product-spin-3d (one full turn in 3–4 s, ease-in-out), 2–3 feature callouts with arrow-callout or kicker + headline cards, an in-use moment with real footage, and a hero packshot with {{OFFER}}.\n3. Lighting: soft key from top-left, a rim light for edge separation, a soft contact shadow under the product. Reflections subtle. Studio background in brand colours or a dark seamless with gentle gradient (OKLCH).\n4. Motion: the product moves on ease-in-out-cubic, cards enter with ease-out-expo in 10–14 frames, one hero overshoot only on the final landing. Feature words caps-slam on beats.\n5. Only show features and specs I gave you. No invented numbers.\n6. Sound: soft whoosh only on the spin, a ping on each feature, a hit on the final packshot, music 100–120 BPM.\n7. Render with GPU settings for 3D, check every frame for flicker, wrong label orientation or texture stretching. Show me stills of the spin at 0°, 90°, 180°.\n8. CTA {{CTA}} on the packshot, 1.5 s logo end card. Mix −14 LUFS, export to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "Tell me which 3D method you'll use for my material and why; show a test still.",
+   "Render the spin only (4 s) at low quality for me to check the label.",
+   "Add the 3 feature callouts and the in-use footage.",
+   "Full render, mix and export; also a 1:1 version for the website."
+  ]
+ },
+ {
+  "id": "podcast-clip",
+  "title": "Podcast clip",
+  "tagline": "Turn long conversations into sharp 9:16 clips with speaker captions and a strong first line.",
+  "best_for": [
+   "Podcasters",
+   "Interviews",
+   "Webinars and lives",
+   "Panel talks"
+  ],
+  "time_saved": {
+   "with_os": "15–25 min per clip",
+   "manual": "1.5–2 hours per clip"
+  },
+  "look": "Clean or moody depending on the set; consistent across both cameras.",
+  "captions": "speaker-colour (each speaker their own colour), karaoke for single speakers.",
+  "music": "Usually none; a very low pad under the hook title only.",
+  "prompt": "Turn the long recording RAW/{{FOOTAGE}} into vertical clips for {{BRAND}}. Use the relytask-house-style skill, beat-sync-editing and brand.json. Audience: {{AUDIENCE}}. Language: {{LANGUAGE}}.\n\nFind the clips:\n1. Transcribe the full recording with word timestamps and speaker labels.\n2. Find 5 moments that stand alone: a complete thought, a strong first sentence, a story with an ending, a clear opinion or a useful tip. Each 20–60 s, ideally around {{DURATION}}.\n3. Rank them by first-line strength and usefulness. Show me the list with timecodes, first line and why it works. Wait for my pick.\n\nEdit each chosen clip:\n4. Start on the strongest sentence; if the setup is needed, put a 2 s hook title (max 7 words) over the first shot.\n5. Reframe to 9:16: follow the active speaker (face on the upper third). With two speakers, use a stacked layout (top/bottom) for fast back-and-forth, and full-frame on the person talking for longer answers.\n6. Cut pauses and crosstalk, keep laughs and reactions. Punch-in to 112% on key lines.\n7. Captions: speaker-colour, each speaker in their own colour from brand.json, 1–3 words per page, one highlighted keyword.\n8. Add a small progress bar and a lower-third with the guest's name and role the first time they speak.\n9. Audio: level both voices, remove hum, −14 LUFS.\n10. End on a complete sentence, then a 1 s card with the episode name and {{CTA}}.\nExport each to EXPORT/{{BRAND}}/clips/ as <episode>_clip<n>.mp4.",
+  "steps": [
+   "List the top 5 clip moments with timecodes; don't edit yet.",
+   "Edit clips 1 and 3 with speaker-colour captions.",
+   "Write a title and an Instagram caption for each clip.",
+   "Make a 16:9 YouTube Short-length version of the best clip with a waveform style."
+  ]
+ },
+ {
+  "id": "testimonial",
+  "title": "Testimonial",
+  "tagline": "Real customers in their own words, trimmed to the strongest moments and made trustworthy.",
+  "best_for": [
+   "Clinics and services",
+   "Coaching and courses",
+   "Local businesses",
+   "B2B"
+  ],
+  "time_saved": {
+   "with_os": "25–35 min",
+   "manual": "3–4 hours"
+  },
+  "look": "Clean or warm-desi; natural, honest light, not glossy.",
+  "captions": "clean-subtitle or karaoke; lower-third with name and area.",
+  "music": "Soft acoustic or piano 80–100 BPM, warm and low.",
+  "prompt": "Edit a {{DURATION}} 9:16 testimonial reel for {{BRAND}}. Use the relytask-house-style skill and brand.json. Footage: {{FOOTAGE}} (customer interview(s) plus B-roll). Audience: {{AUDIENCE}}. Language: {{LANGUAGE}}.\n\nHonesty rules (do not break):\n1. Use only what the customer actually said. Never rewrite, script, re-order sentences to change their meaning, or add claims. Trimming fillers is fine.\n2. Do not add star ratings, numbers or results they did not state. If the category needs a disclaimer (health, finance, education results), add it on the end card.\n3. Confirm the customer gave consent; put their name as [first name, area] in a lower-third only if I confirm.\n\nEdit:\n4. Transcribe, then pull the 4–6 strongest soundbites: the problem before, the moment they chose us, the experience, the result in their words, and a line to others (“if you are thinking about it…”).\n5. Order: open with the most emotional or specific soundbite (hook), then problem → experience → result → recommendation.\n6. Keep their natural pauses before an emotional line; cut only fillers. Hide jump cuts with B-roll of them using the product or service, or with a gentle punch-in.\n7. B-roll: their real experience (at our place, using {{PRODUCT}}, with our team), 2–3 s each, voice continues over it.\n8. Captions: clean-subtitle or karaoke, highlight one word per page. Lower-third on first appearance.\n9. Grade warm and natural; skin true. Soft acoustic music very low, rising only at the end.\n10. End with {{CTA}} and {{OFFER}} on a calm end card. Mix −14 LUFS, export to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "List all soundbites with timecodes and mark the 5 you'd use; wait for me.",
+   "Build the cut and show the order on a timeline table.",
+   "Add B-roll over every jump cut.",
+   "Make a 15 s version from the 2 strongest soundbites."
+  ]
+ },
+ {
+  "id": "before-after",
+  "title": "Before / after",
+  "tagline": "Show the change: split screens, wipes and reveals that make the result obvious in seconds.",
+  "best_for": [
+   "Salons and makeup",
+   "Interiors and renovation",
+   "Cleaning and detailing",
+   "Fitness (with consent)"
+  ],
+  "time_saved": {
+   "with_os": "20–30 min",
+   "manual": "2–3 hours"
+  },
+  "look": "Same look on before and after; never grade the before darker to fake the change.",
+  "captions": "caps-slam BEFORE/AFTER labels, stacked-keyword for the result line.",
+  "music": "Build-up 100–120 BPM with a clear drop on the reveal.",
+  "prompt": "Edit a {{DURATION}} 9:16 before/after reel for {{BRAND}}. Use the relytask-kinetic and beat-sync-editing skills and brand.json. Footage: {{FOOTAGE}} (before clips/photos and after clips/photos, plus process footage). Audience: {{AUDIENCE}}.\n\nHonesty first:\n1. Never change the before or after with grading, filters, retouching or different lighting to exaggerate the result. Grade both with the same settings. If the lighting in the two shoots is different, tell me.\n2. Match framing: line up the before and after (same angle, same scale). If they do not match, align them with scale and position before any effect.\n3. Personal photos (faces, bodies) only with consent; add a “Results vary” or category disclaimer if needed.\n\nStructure:\n4. 0–2 s: the after first, for 1 s, then freeze-frame and rewind to the before (or start with before + “wait for it”). Hook text max 6 words.\n5. 2–8 s: the before, with 1–2 problem labels (arrow-callout) on what will change.\n6. 8–16 s: the process, fast: 6–10 shots of 0.5–1 s each on the beat, with one speed-ramp.\n7. Reveal: on the music drop, a mask-reveal or a vertical split-screen wipe from before to after, 12–16 frames. Hold the after 2 s. Then a side-by-side split-screen for 2 s.\n8. Labels BEFORE / AFTER in caps-slam, small and in the same position on both sides.\n9. CTA: {{OFFER}} and {{CTA}}, 1.5 s end card.\n10. Mix −14 LUFS, export to EXPORT/{{BRAND}}/. Show me stills of the before, the wipe midpoint and the after.",
+  "steps": [
+   "Align the before and after frames and show them side by side for me to approve.",
+   "Build the process montage on the beat.",
+   "Try the reveal as a mask-reveal and as a slider wipe; show both.",
+   "Mix and export with a 4:5 version."
+  ]
+ },
+ {
+  "id": "listicle",
+  "title": "Listicle",
+  "tagline": "“3 things / 5 mistakes” reels with numbered cards, fast pacing and a satisfying payoff.",
+  "best_for": [
+   "Tips and education",
+   "Product ranges",
+   "Mistakes and myths",
+   "Comparisons"
+  ],
+  "time_saved": {
+   "with_os": "20–30 min",
+   "manual": "2–3 hours"
+  },
+  "look": "Clean or pastel; one card layout repeated for every point.",
+  "captions": "stacked-keyword for numbers, word-pop for speech.",
+  "music": "Steady 105–120 BPM so each point gets the same number of bars.",
+  "prompt": "Edit a {{DURATION}} 9:16 listicle reel for {{BRAND}}: “[number] [things / mistakes / ways] for {{AUDIENCE}}”. Use the relytask-kinetic skill, the copywriting skill for titles and brand.json. Footage: {{FOOTAGE}}. Language: {{LANGUAGE}}.\n\n1. Script check: the hook names the number and the payoff (“3 mistakes that make your … look cheap”). Each point is one sentence of claim + one of proof or example. Put the strongest point last (or first if the reel is long).\n2. Timing: split the body evenly. At 30 s with 3 points: hook 0–3 s, each point about 7 s, CTA last 4 s. Each point gets the same number of music bars.\n3. Number card for each point: a big numeral (260 px, brand accent) slides in from the left at x = 96 px with the point title (100 px, max 4 words) beside it. The card is identical for every point; only the content changes.\n4. Show each point, not just say it: a demo, a wrong-vs-right split-screen, a close-up, a screen recording. Change the picture every 2 s.\n5. Add a small progress indicator (1/3, 2/3, 3/3) in the top safe area so viewers know how far they are.\n6. Captions word-pop; the number card replaces captions while it is on.\n7. Sound: tick on each number, one stamp on the final point, no whooshes.\n8. Loop: end with a line that points back to point 1, or ask “which one did you do?” to invite comments.\n9. CTA {{CTA}} with {{OFFER}}, 1.5 s end card. Mix −14 LUFS, export to EXPORT/{{BRAND}}/.",
+  "steps": [
+   "Write 5 title options for this listicle and pick one.",
+   "Build only the number-card template and show me a still.",
+   "Add a wrong-vs-right split-screen for each point.",
+   "Make a carousel version from the same points."
+  ]
+ },
+ {
+  "id": "tutorial",
+  "title": "Tutorial / how-to",
+  "tagline": "Step-by-step teaching with clear steps, zooms on the detail and no confusion.",
+  "best_for": [
+   "Software and apps",
+   "Recipes",
+   "DIY and skills",
+   "Product how-to-use"
+  ],
+  "time_saved": {
+   "with_os": "30–40 min",
+   "manual": "3–4 hours"
+  },
+  "look": "Clean; bright, neutral, detail-friendly.",
+  "captions": "clean-subtitle plus step labels; highlight-box on what to click or touch.",
+  "music": "Light, unobtrusive 90–110 BPM; drop out during detailed steps.",
+  "prompt": "Edit a {{DURATION}} 9:16 how-to video for {{BRAND}}: how to [task] with {{PRODUCT}}. Use the relytask-house-style skill, motion graphics from relytask-kinetic and brand.json. Footage: {{FOOTAGE}} (top-down or close-up process clips, screen recordings, me explaining). Audience: {{AUDIENCE}} (assume they are beginners). Language: {{LANGUAGE}}.\n\n1. Hook: show the finished result in the first 2 s, then say what they will learn and how long it takes (“in 3 steps”).\n2. Steps: split into 3–6 numbered steps. Each step starts with a step label (STEP 2 · kicker 40 px caps, title 100 px), then the action.\n3. Show each action clearly: close-up or punch-zoom to 150–200% on the exact detail (the button, the dial, the stitch, the pan). Hold until the action finishes. Speed up long waits (2×–8×) with a small “4× speed” tag.\n4. Screen recordings: crop to the relevant area, zoom smoothly to each click, highlight-box or arrow-callout on what to click, cursor enlarged.\n5. Say one instruction per sentence. Remove anything that is not a step or a warning. Add a small warning card for common mistakes.\n6. Captions: clean-subtitle, two lines max, so long instructions stay readable.\n7. End with the finished result again (now the viewer understands it), a 1-line recap of the steps, and {{CTA}}.\n8. Music low and dropped out during detailed explanations.\n9. Mix −14 LUFS, export to EXPORT/{{BRAND}}/, plus a 16:9 version for YouTube if the footage is wide.",
+  "steps": [
+   "Split my footage into steps and show me the step list with timecodes.",
+   "Add zooms and highlight-boxes on every click or detail.",
+   "Add speed-ups for waits and a warning card for the common mistake.",
+   "Export 9:16 and 16:9."
+  ]
+ },
+ {
+  "id": "event-highlights",
+  "title": "Event highlights",
+  "tagline": "Energy-packed recap of an event: crowd, moments, speakers and atmosphere on the beat.",
+  "best_for": [
+   "Weddings and parties",
+   "Conferences and meetups",
+   "Store launches",
+   "Concerts and festivals"
+  ],
+  "time_saved": {
+   "with_os": "30–45 min",
+   "manual": "4–6 hours"
+  },
+  "look": "Warm-desi for celebrations, teal-orange for nightlife, clean for corporate.",
+  "captions": "lower-third for names, caps-slam for the event name and date, few captions.",
+  "music": "Upbeat 115–130 BPM with clear sections; sync the biggest moment to the drop.",
+  "prompt": "Edit a {{DURATION}} 9:16 event highlights reel for {{BRAND}}: [event name, date, venue in {{CITY}}]. Use the beat-sync-editing skill, the relytask-cinematic skill for the opening and brand.json. Footage: {{FOOTAGE}} (many clips from the event). Audience: {{AUDIENCE}}.\n\n1. Log every clip: what happens, best 1–3 s window, energy (low/medium/high), faces, and whether it is shaky. Save as work/<slug>/broll-log.md.\n2. Pick the track first (licensed, 115–130 BPM) and map its sections: intro, build, drop, outro.\n3. Structure:\n   - Intro (to the first bar): arrival, venue details, decor, a wide establishing shot, event name in caps-slam.\n   - Build: people arriving, greetings, preparation, speakers or performers starting. Shots 2 beats long.\n   - Drop: the biggest moment (the entry, the cake, the award, the dance floor, the crowd reaction) on the drop, with shots 1 beat long and one speed-ramp.\n   - Outro: emotional or candid moments, a group photo, slow-motion, the event name and date.\n4. One or two real sound bites from a speaker or guest (only their actual words), with lower-thirds for names.\n5. Variety: wide, medium, close, crowd, detail, reaction; never 3 similar shots in a row; no shot repeats.\n6. Stabilise shaky clips, cut out moments where guests look uncomfortable, and avoid unflattering frames of anyone.\n7. Grade everything to one look; fix mixed lighting (stage vs tungsten vs daylight).\n8. End card: {{BRAND}} logo, {{CTA}}. Mix −14 LUFS (event audio low under music), export to EXPORT/{{BRAND}}/. Also cut a 15 s teaser of the drop section.",
+  "steps": [
+   "Log all clips and pick the track; show me the section map.",
+   "Build the drop section first and show me.",
+   "Add the 2 sound bites with lower-thirds.",
+   "Full render, plus a 15 s teaser and a 1:1 version."
+  ]
+ }
+]
