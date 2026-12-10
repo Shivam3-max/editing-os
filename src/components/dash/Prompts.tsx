@@ -10,7 +10,7 @@ let cache: Promise<Index> | null = null;
 export function usePrompts() {
   const [d, setD] = useState<Index | null>(null);
   useEffect(() => {
-    cache ??= fetch("/data/prompts.json").then((r) => r.json());
+    cache ??= fetch("/api/member/prompts").then((r) => { if (!r.ok) throw new Error("members only"); return r; }).then((r) => r.json());
     let live = true;
     cache.then((x) => live && setD(x)).catch(() => { cache = null; });
     return () => { live = false; };

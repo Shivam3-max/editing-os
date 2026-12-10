@@ -1,6 +1,6 @@
 /* All onboarding, next-step and help copy for the members' dashboard. */
 
-export const KIT_URL = "/downloads/RelyTask-Editing-OS-Kit.zip";
+export const KIT_URL = "/api/member/kit";
 export const KIT_SIZE = "8.4 MB";
 
 export type Where = "Terminal" | "PowerShell" | "Claude" | "Browser" | "Finder" | "File Explorer";

@@ -21,7 +21,7 @@ function Razorpay({ className = "h-4 w-4" }: { className?: string }) {
 
 function BuyButton({ big = false, label = "Get Editing OS" }: { big?: boolean; label?: string }) {
   return (
-    <a href="#buy" className={`btn-ink inline-flex items-center gap-3 rounded-full font-semibold ${big ? "px-7 py-4 text-base" : "px-5 py-3 text-sm"}`}>
+    <a href="/buy" className={`btn-ink inline-flex items-center gap-3 rounded-full font-semibold ${big ? "px-7 py-4 text-base" : "px-5 py-3 text-sm"}`}>
       {label} · {inr(PRICE)}
       <span className="flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#072654]"><Razorpay className="h-3 w-3" />Razorpay</span>
     </a>
@@ -72,10 +72,11 @@ export default function Home() {
             <a href="#trust" className="hover:text-ink">About</a>
             <a href="#faq" className="hover:text-ink">FAQ</a>
           </nav>
-          <a href="#buy" className="flex items-center gap-2 rounded-full bg-ink py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white">
+          <div className="flex items-center gap-4"><a href="/login" className="text-sm font-semibold text-ink/70 hover:text-ink">Log in</a>
+          <a href="/buy" className="flex items-center gap-2 rounded-full bg-ink py-1.5 pl-4 pr-1.5 text-sm font-semibold text-white">
             <span className="hidden sm:inline">Get OS ·</span> {inr(PRICE)}
             <span className="flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] text-[#072654]"><Razorpay className="h-3 w-3" /><span className="hidden sm:inline">Secured by </span>Razorpay</span>
-          </a>
+          </a></div>
         </div>
       </header>
 
@@ -350,7 +351,7 @@ export default function Home() {
             <div className="rounded-[28px] bg-white p-7 text-ink shadow-2xl">
               <div className="flex items-baseline gap-3"><span className="text-5xl font-semibold tracking-tight">{inr(PRICE)}</span><span className="strike-sm text-mute">{inr(boxTotal)}</span></div>
               <div className="mt-1 text-sm text-mute">One-time payment · lifetime access</div>
-              <a href="#buy" className="btn-ink mt-6 flex w-full items-center justify-center gap-2 rounded-full py-4 text-base font-semibold">Get Editing OS · {inr(PRICE)}</a>
+              <a href="/buy" className="btn-ink mt-6 flex w-full items-center justify-center gap-2 rounded-full py-4 text-base font-semibold">Get Editing OS · {inr(PRICE)}</a>
               <div className="mt-4 flex items-center justify-center gap-2 text-[13px] text-ink/70"><Razorpay /> Secure payment through <b className="text-[#072654]">Razorpay</b></div>
               <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-[11px] text-mute">{["UPI", "Cards", "Netbanking", "Wallets"].map((x) => <span key={x} className="rounded-full bg-paper-2 px-2 py-0.5">{x}</span>)}</div>
               <p className="mt-5 border-t border-line pt-4 text-[12px] leading-relaxed text-mute">Instant access after payment. Claude subscription paid separately to Anthropic. Digital product delivered instantly, so all sales are final: no refunds. Stuck installing? {SUPPORT_EMAIL} will help you get it running.</p>
@@ -377,6 +378,7 @@ export default function Home() {
       <footer className="border-t border-line bg-white py-10 pb-28 md:pb-10">
         <div className={`${wrap} flex flex-col gap-4 text-sm text-mute sm:flex-row sm:items-center sm:justify-between`}>
           <div className="flex items-center gap-3"><Image src="/brand/relytask-logo-light.png" alt="RelyTask" width={600} height={136} className="h-5 w-auto" /> <span>© 2026 RelyTask Solutions</span></div>
+          <nav className="flex flex-wrap gap-x-4 gap-y-1">{[["Terms", "/terms"], ["Privacy", "/privacy"], ["Refunds", "/refund"], ["Delivery", "/delivery"], ["Contact", "/contact"], ["Log in", "/login"]].map(([t, h]) => <a key={h} href={h} className="hover:text-ink">{t}</a>)}</nav>
           <div>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</div>
         </div>
       </footer>

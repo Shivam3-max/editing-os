@@ -10,6 +10,7 @@ import { PromptLibrary, usePrompts } from "./Prompts";
 import { AudioGuide, BrandForm, Help, NextSteps } from "./Pages";
 import { Palette } from "./Palette";
 
+export type MemberInfo = { name: string; phone: string; admin: boolean };
 type Item = { hash: string; label: string; icon: string; n?: number | string; hint: string };
 type Group = { title: string; items: Item[] };
 
@@ -37,10 +38,12 @@ const LIB_COPY: Record<Tab, [string, string]> = {
   sounds: ["Sound library", "158 royalty-free sounds and loops, installed in your workspace's public/sfx. Play, then copy the code."],
 };
 
-function Shell() {
+function Shell({ member }: { member: MemberInfo }) {
   const [hash, go] = useHash();
   const [pal, setPal] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [welcome, setWelcome] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("welcome")) { setWelcome(true); window.history.replaceState(null, "", window.location.pathname + window.location.hash); } }, []);
   const [steps] = useLocal<Record<string, boolean>>("eos.steps", {});
   const { brand, copy } = useDash();
   const d = usePrompts();
@@ -154,6 +157,7 @@ function Shell() {
             <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-line">Setup <b className="text-ink">{stepsDone}/{STEPS.length}</b></span>
             <span className="rounded-full bg-white px-3 py-1.5 ring-1 ring-line">Brand <b className="text-ink">{brandFilled}/{FIELDS.length}</b></span>
           </div>
+          <Account member={member} />
         </header>
 
         {menu && (
@@ -164,7 +168,10 @@ function Shell() {
           </div>
         )}
 
-        <main id="dash-main" className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 sm:py-8">{page}</main>
+        <main id="dash-main" className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 sm:py-8">
+          {welcome && <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl bg-[#e3f6e8] px-5 py-4 text-[#14532d]"><div><b>Welcome, {member.name.split(" ")[0]}! Payment received. 🎉</b><div className="text-[13.5px] opacity-80">Your dashboard is unlocked for life. Log in any time with {member.phone} and your password. Start with step 1 below.</div></div><button onClick={() => setWelcome(false)} aria-label="Dismiss" className="text-lg opacity-60 hover:opacity-100">✕</button></div>}
+          {page}
+        </main>
         <footer className="mx-auto max-w-[1180px] px-6 pb-10 text-[11.5px] text-mute">RelyTask Editing OS · Members&apos; dashboard · Built for Claude. Not affiliated with Anthropic.</footer>
       </div>
 
@@ -173,6 +180,26 @@ function Shell() {
   );
 }
 
-export default function DashApp() {
-  return <DashProvider><Shell /></DashProvider>;
+function Account({ member }: { member: MemberInfo }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 ring-1 ring-line hover:ring-ink/25" aria-label="Account menu">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-orange text-[13px] font-bold text-white">{member.name.trim()[0]?.toUpperCase() ?? "R"}</span>
+        <span className="hidden max-w-[120px] truncate text-[13px] font-semibold sm:block">{member.name.split(" ")[0]}</span>
+      </button>
+      {open && (
+        <div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl" onMouseLeave={() => setOpen(false)}>
+          <div className="border-b border-line px-4 py-3"><div className="truncate text-[14px] font-semibold">{member.name}</div><div className="mono text-[11.5px] text-mute">{member.phone} · lifetime access</div></div>
+          {member.admin && <a href="/admin" className="block px-4 py-2.5 text-[13.5px] hover:bg-paper-2">Admin: members & payments</a>}
+          <a href="https://wa.me/919805700090" target="_blank" rel="noopener noreferrer" className="block px-4 py-2.5 text-[13.5px] hover:bg-paper-2">WhatsApp support</a>
+          <form action="/api/auth/logout" method="post"><button className="w-full px-4 py-2.5 text-left text-[13.5px] text-[#a3261c] hover:bg-paper-2">Log out</button></form>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function DashApp({ member }: { member: MemberInfo }) {
+  return <DashProvider><Shell member={member} /></DashProvider>;
 }

@@ -291,7 +291,7 @@ export function StickyBuy() {
     <div className={`fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-ink/95 text-white shadow-2xl backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "translate-y-[140%]"}`}>
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <div><div className="text-lg font-semibold">₹{PRICE.toLocaleString("en-IN")} <span className="text-xs font-normal text-white/50">one-time</span></div><div className="text-[10px] text-white/50">Razorpay · instant access</div></div>
-        <a href="#buy" className="btn-orange rounded-full px-5 py-3 text-sm font-bold">Get Editing OS</a>
+        <a href="/buy" className="btn-orange rounded-full px-5 py-3 text-sm font-bold">Get Editing OS</a>
       </div>
     </div>
   );

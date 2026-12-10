@@ -420,7 +420,7 @@ export function LiveLibrary({ compact = true, tab: tabProp, onTab, bare = false,
               <span className="font-medium">{x.label}</span><span className="mono ml-auto text-[11px] opacity-60">{x.n}</span>
             </button>
           ))}
-          <a href="/dashboard" className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink/75 hover:bg-paper-2 lg:mt-2 lg:border-t lg:border-line lg:pt-3">
+          <a href="/buy" className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink/75 hover:bg-paper-2 lg:mt-2 lg:border-t lg:border-line lg:pt-3">
             <span className="grid h-6 w-6 place-items-center rounded-md bg-paper-2 text-[11px]">⌘</span><span className="font-medium">Prompts</span><span className="mono ml-auto text-[11px] opacity-60">970+</span>
           </a>
           <div className="hidden lg:mt-auto lg:block">
