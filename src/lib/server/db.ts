@@ -8,8 +8,10 @@ const g = globalThis as unknown as { __eosPool?: Pool; __eosReady?: Promise<void
 
 function pool(): Pool {
   if (!g.__eosPool) {
-    const url = process.env.DATABASE_URL;
-    if (!url) throw new Error("DATABASE_URL is not set");
+    const raw = process.env.DATABASE_URL;
+    if (!raw) throw new Error("DATABASE_URL is not set");
+    // Node can resolve "localhost" to IPv6 ::1, which a Hostinger MySQL user isn't granted from.
+    const url = raw.replace(/@localhost(?=[:/]|$)/, "@127.0.0.1");
     g.__eosPool = mysql.createPool({ uri: url, connectionLimit: 5, waitForConnections: true, timezone: "Z", dateStrings: false });
     // Store every timestamp in UTC (CURRENT_TIMESTAMP included), whatever the server's own time zone is.
     g.__eosPool.on("connection", (c) => { c.query("SET time_zone = '+00:00'"); });
