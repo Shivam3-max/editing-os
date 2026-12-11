@@ -19,14 +19,16 @@ Target: Hostinger Business account `u642336789` (the one that hosts relytask.com
 | Source | GitHub `Shivam3-max/editing-os`, branch `main`, auto-deploy on push |
 | Framework | Next.js |
 | Node version | 24 (20.9+ works) |
-| Install / Build / Start | `npm ci` / `npm run build` / `npm start` (`next start` reads Hostinger's `PORT`) |
+| Install / Build / Start | `npm install` / `npm run build` (= `next build --webpack`) / `npm start` (`next start` reads Hostinger's `PORT`) |
 
-Everything the build needs (Tailwind, TypeScript, types) is in `dependencies`, so the build also works when the host installs with `NODE_ENV=production` and skips devDependencies. A clean `NODE_ENV=production npm ci && npm run build` was rehearsed; with the old package.json it failed on `@tailwindcss/turbopack`.
+**Why webpack and a plain `next.config.mjs`:** Hostinger's build server has an older glibc (no `GLIBC_2.29`), so Next's native compiler can't load there. Next falls back to its WebAssembly compiler, which can't run Turbopack or compile a TypeScript config; the first deploy failed exactly that way. Tailwind runs through `postcss.config.mjs`. Other Next sites on this account (relytask.com, mgmpackaging.in) build the same way. `npm run dev` still uses Turbopack locally.
 
-1. **Database:** hPanel → Databases → MySQL Databases → create a database + user. Tables are created on the first request.
+Everything the build needs (Tailwind, TypeScript, types) is in `dependencies`, so the build also works when the host installs with `NODE_ENV=production` and skips devDependencies. A clean `NODE_ENV=production npm ci && npm run build` was rehearsed.
+
+1. **Database:** `u642336789_editingos`, created with Hostinger's "set up website database", which wrote `DATABASE_URL` and `DB_*` into the app's environment (host `localhost`; the app connects over 127.0.0.1 itself). Tables are created on the first request. The generated password is only in hPanel, so add other variables in hPanel: the API call that sets variables replaces the whole set and would drop `DATABASE_URL`.
 2. **Web App:** hPanel → Websites → Add website → Node.js Web App → import the GitHub repo with the settings above.
 3. **Environment variables** (Web App → Environment variables; see `.env.example`). The API call that sets them replaces the **whole** set, so always send every key:
-   - `DATABASE_URL=mysql://USER:PASSWORD@127.0.0.1:3306/DATABASE`: use **127.0.0.1, not localhost** (Node may resolve localhost to IPv6 `::1`, which the DB user isn't allowed from). URL-encode special characters in the password (`@` → `%40`, `#` → `%23`, `/` → `%2F`).
+   - `DATABASE_URL` (already set, see step 1; if you ever set it by hand use `mysql://USER:PASSWORD@127.0.0.1:3306/DATABASE`, **127.0.0.1, not localhost** (Node may resolve localhost to IPv6 `::1`, which the DB user isn't allowed from). URL-encode special characters in the password (`@` → `%40`, `#` → `%23`, `/` → `%2F`).
    - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (test keys first, then Live)
    - `RAZORPAY_WEBHOOK_SECRET` (the secret you type when creating the webhook)
    - `ADMIN_PHONES=98XXXXXXXX` (10 digits; comma-separate several)

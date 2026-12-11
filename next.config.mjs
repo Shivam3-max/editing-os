@@ -1,4 +1,6 @@
-import type { NextConfig } from "next";
+// Plain JavaScript on purpose: Hostinger's build server has an older glibc, so Next's native
+// compiler can't load there and a TypeScript config can't be compiled. Builds use webpack
+// (`next build --webpack`) for the same reason; Tailwind runs through postcss.config.mjs.
 
 // Sent with every response. No CSP here: Razorpay Checkout loads scripts and frames from
 // several of its own hosts, so a strict policy would need testing against live checkout first.
@@ -9,20 +11,13 @@ const securityHeaders = [
   ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
 ];
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 

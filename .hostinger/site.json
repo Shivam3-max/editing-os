@@ -1,0 +1,8 @@
+{
+  "domain": "editing-os.relytask.com",
+  "username": "u642336789",
+  "type": "nodejs",
+  "public_domain": "editing-os.relytask.com",
+  "database": "u642336789_editingos",
+  "notes": "Auto-deploys from GitHub Shivam3-max/editing-os main (next, Node 24, npm run build / npm start). DATABASE_URL and DB_* were written by hosting_databases_setup-website; the password is not known outside hPanel, so add other env vars in hPanel rather than with the replace-all API."
+}
