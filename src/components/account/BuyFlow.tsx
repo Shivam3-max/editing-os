@@ -140,7 +140,7 @@ export function LoginForm({ next }: { next: string }) {
     e.preventDefault(); setErr(null); setBusy(true);
     const r = await post<{ status: string }>("/api/auth/login", { phone, password });
     if (!r.ok) { setBusy(false); setErr(r.error ?? "Could not log in."); return; }
-    window.location.href = r.status === "paid" ? (next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard") : "/buy";
+    window.location.href = r.status === "paid" ? (/^\/(?![\/\\])/.test(next) ? next : "/dashboard") : "/buy";
   }
   return (
     <form onSubmit={submit} className="space-y-3.5">

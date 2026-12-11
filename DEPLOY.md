@@ -11,23 +11,53 @@
 Gated files live in `private/` (never in `public/`): `prompts.json` and `RelyTask-Editing-OS-Kit.zip`.
 Database tables are created automatically on first request.
 
-## Hostinger setup
-1. **Database:** hPanel → Databases → MySQL Databases → create a database + user. Note the name, user and password.
-2. **Node.js app:** hPanel → Websites → Add website → Node.js app → connect this GitHub repo, branch `main`.
-   - Framework: Next.js · Node 20 or newer · Build: `npm run build` · Start: `npm start`
-   - Domain: `editing-os.relytask.com` (Hostinger creates the subdomain/DNS if relytask.com is on Hostinger; otherwise add the record it shows you).
-3. **Environment variables** (see `.env.example`):
-   - `DATABASE_URL=mysql://USER:PASSWORD@localhost:3306/DATABASE`
-   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (Razorpay → Account & Settings → API Keys, Live mode)
+## Hostinger setup (same pattern as ShootKaro)
+Target: Hostinger Business account `u642336789` (the one that hosts relytask.com and shootkaro.relytask.com) → **Node.js Web App**.
+
+| Setting | Value |
+|---|---|
+| Source | GitHub `Shivam3-max/editing-os`, branch `main`, auto-deploy on push |
+| Framework | Next.js |
+| Node version | 24 (20.9+ works) |
+| Install / Build / Start | `npm ci` / `npm run build` / `npm start` (`next start` reads Hostinger's `PORT`) |
+
+Everything the build needs (Tailwind, TypeScript, types) is in `dependencies`, so the build also works when the host installs with `NODE_ENV=production` and skips devDependencies. A clean `NODE_ENV=production npm ci && npm run build` was rehearsed; with the old package.json it failed on `@tailwindcss/turbopack`.
+
+1. **Database:** hPanel → Databases → MySQL Databases → create a database + user. Tables are created on the first request.
+2. **Web App:** hPanel → Websites → Add website → Node.js Web App → import the GitHub repo with the settings above.
+3. **Environment variables** (Web App → Environment variables; see `.env.example`). The API call that sets them replaces the **whole** set, so always send every key:
+   - `DATABASE_URL=mysql://USER:PASSWORD@127.0.0.1:3306/DATABASE`: use **127.0.0.1, not localhost** (Node may resolve localhost to IPv6 `::1`, which the DB user isn't allowed from). URL-encode special characters in the password (`@` → `%40`, `#` → `%23`, `/` → `%2F`).
+   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (test keys first, then Live)
    - `RAZORPAY_WEBHOOK_SECRET` (the secret you type when creating the webhook)
-   - `ADMIN_PHONES=98XXXXXXXX` (your 10-digit number; comma-separate several)
+   - `ADMIN_PHONES=98XXXXXXXX` (10 digits; comma-separate several)
    - `PRICE_INR=1499`
-4. Deploy. Open `/buy` and create your own account with the number in `ADMIN_PHONES`: owner numbers are unlocked without payment and can open `/admin`.
-5. **Razorpay webhook:** Account & Settings → Webhooks → Add new webhook
+4. **Domain + SSL:** attach `editing-os.relytask.com` (relytask.com's DNS is on Hostinger), install the free SSL, force HTTPS.
+5. Deploy. Open `/buy` and create your own account with the number in `ADMIN_PHONES`: owner numbers are unlocked without payment and can open `/admin`.
+6. **Razorpay webhook:** Account & Settings → Webhooks → Add new webhook
    - URL `https://editing-os.relytask.com/api/razorpay/webhook`
    - Secret: a long random string, also put in `RAZORPAY_WEBHOOK_SECRET`
    - Active events: `payment.captured`, `order.paid`, `payment.failed`
-6. Make sure **payment auto-capture** is on (Razorpay → Account & Settings → Payment capture → Automatic).
+   - Add `editing-os.relytask.com` under Website/App details on the RelyTask Razorpay account if asked.
+7. Make sure **payment auto-capture** is on (Razorpay → Account & Settings → Payment capture → Automatic).
+
+Gated files (`private/prompts.json`, `private/RelyTask-Editing-OS-Kit.zip`) are committed and read from the deploy folder; no data lives on disk, so redeploys lose nothing (state is all in MySQL).
+
+## End-to-end test
+`scripts/e2e-test.mjs` runs 87 checks against a **production build** (`npm run build && npm start`): public pages and security headers, gated files not public, sign-up validation, checkout signature (forged / other member's order refused), webhook unlock (unsigned, wrong secret and underpaid refused; idempotent), dashboard / prompts / kit gating, login / logout, admin unlock / block / unblock / reset, and the brute-force lock.
+It uses fake Razorpay keys and seeds orders straight into the database, so it needs a **throwaway** database (it deletes its test members and the `ADMIN_PHONES` account). Start the server and the test with the same values:
+```bash
+export DATABASE_URL=mysql://eos:pw@127.0.0.1:3306/eos_test RAZORPAY_KEY_ID=rzp_test_fake RAZORPAY_KEY_SECRET=e2e_secret RAZORPAY_WEBHOOK_SECRET=e2e_hook ADMIN_PHONES=9000000001
+npm run build && PORT=3896 npm start &
+npm run test:e2e -- http://127.0.0.1:3896
+```
+Note: with `cacheComponents` on, Next answers a gated page with the static shell (HTTP 200) and redirects inside the stream; the browser lands on `/login` and no member data is sent. The test accepts either form.
+
+## After deploy (manual check with Razorpay test keys)
+1. `curl -I https://editing-os.relytask.com` shows `strict-transport-security` and `x-content-type-options`; `http://` redirects to `https://`.
+2. Buy with a Razorpay test card / UPI → lands on `/dashboard?welcome=1`; prompts load; kit downloads.
+3. Pay again on a second account and close the tab before the success screen: the webhook must still unlock it (check `/admin`).
+4. Watch the browser console during checkout for errors.
+5. Switch to Live keys + live webhook secret, redeploy, make one real ₹ payment and refund it from the Razorpay dashboard.
 
 ## Local development
 ```bash
