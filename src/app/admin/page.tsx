@@ -22,8 +22,12 @@ export default async function Admin() {
     ORDER BY m.id DESC LIMIT 2000`);
   const plain: Row[] = data.map((r) => ({ ...r, paid_at: r.paid_at ? new Date(r.paid_at).toISOString() : null, created_at: new Date(r.created_at).toISOString(), last_login_at: r.last_login_at ? new Date(r.last_login_at).toISOString() : null }));
   const paid = plain.filter((r) => r.status === "paid");
-  const revenue = paid.reduce((s, r) => s + (r.amount && r.source !== "admin" ? r.amount / 100 : 0), 0);
-  const today = paid.filter((r) => r.paid_at && new Date(r.paid_at).toDateString() === new Date().toDateString()).length;
+  // A sale is a real payment: owner accounts and manual unlocks have no payment row.
+  const sold = paid.filter((r) => r.payment_id && r.amount && r.source !== "admin");
+  const revenue = sold.reduce((s, r) => s + r.amount! / 100, 0);
+  // "Today" in India: the Hostinger server runs on UTC.
+  const istDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const today = sold.filter((r) => r.paid_at && istDay(new Date(r.paid_at)) === istDay(new Date())).length;
   return (
     <PageShell right={<Link href="/dashboard" className="text-sm font-semibold text-ink/70 hover:text-ink">← Dashboard</Link>}>
       <div className="mx-auto max-w-6xl space-y-6 px-5 py-10">
@@ -34,7 +38,7 @@ export default async function Admin() {
           ))}
         </div>
         <p className="text-[13px] text-mute">“Started, not paid” are people who created an account but didn&apos;t finish payment. Good list for a WhatsApp follow-up.</p>
-        <AdminTable rows={plain} />
+        <AdminTable rows={plain} meId={me.id} />
       </div>
     </PageShell>
   );
