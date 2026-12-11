@@ -16,6 +16,9 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Serve images as-is: Hostinger's server can't run sharp, so WebP/AVIF conversion returned 503
+  // and the logo didn't show. The images are small PNG/JPG files already.
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
