@@ -49,11 +49,33 @@ export function webhookSignatureOk(raw: string, signature: string | null) {
   return safeEq(want, signature);
 }
 
+type RzpPayment = { id: string; order_id: string; status: string; amount: number; currency: string; method?: string };
+// The e2e test points this at a local fake Razorpay; only a 127.0.0.1 address is accepted.
+const apiBase = () => (/^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.RAZORPAY_API_BASE ?? "") ? process.env.RAZORPAY_API_BASE : "https://api.razorpay.com/v1");
+const api = (path: string, init?: RequestInit) =>
+  fetch(`${apiBase()}${path}`, { ...init, headers: { "Content-Type": "application/json", Authorization: "Basic " + Buffer.from(`${keyId()}:${keySecret()}`).toString("base64") }, cache: "no-store" });
+
+/** Asks Razorpay for the payment and returns it only if the money is CAPTURED for this order
+ *  and amount. An authorized-only payment is captured first (as auto-capture would do). */
+export async function confirmCaptured(orderId: string, paymentId: string, expectedAmount: number): Promise<RzpPayment | null> {
+  if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) return null;
+  let r = await api(`/payments/${paymentId}`);
+  if (!r.ok) throw new Error(`Razorpay payment lookup failed: ${r.status}`);
+  let p: RzpPayment = await r.json();
+  if (p.order_id !== orderId || p.currency !== "INR" || p.amount < expectedAmount) return null;
+  if (p.status === "authorized") {
+    r = await api(`/payments/${paymentId}/capture`, { method: "POST", body: JSON.stringify({ amount: p.amount, currency: "INR" }) });
+    if (r.ok) p = await r.json();
+    else { r = await api(`/payments/${paymentId}`); if (r.ok) p = await r.json(); }
+  }
+  return p.status === "captured" && p.order_id === orderId ? p : null;
+}
+
 /** Marks the order paid and unlocks the member. Safe to call many times (checkout + webhook). */
-export async function markPaid(orderId: string, paymentId: string, source: "checkout" | "webhook" | "admin" | "dev", method?: string | null, amount?: number) {
+export async function markPaid(orderId: string, paymentId: string, source: "checkout" | "webhook" | "admin" | "dev", method: string | null, amount: number) {
   const p = await one<Payment>("SELECT * FROM payments WHERE order_id = ?", [orderId]);
   if (!p) return null;
-  if (amount !== undefined && amount < p.amount) return null;
+  if (!(amount >= p.amount)) return null;
   if (p.status !== "paid") {
     await exec("UPDATE payments SET status='paid', payment_id=?, method=COALESCE(?, method), source=? WHERE id=? AND status<>'paid'", [paymentId, method ?? null, source, p.id]);
   } else if (method) {

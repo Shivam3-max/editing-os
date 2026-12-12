@@ -11,6 +11,6 @@ export async function POST(req: Request) {
   if (!m) return bad("Log in first", 401);
   const p = await one<Payment>("SELECT * FROM payments WHERE order_id = ? AND member_id = ?", [String(b.orderId ?? ""), m.id]);
   if (!p) return bad("Unknown order", 404);
-  await markPaid(p.order_id, `pay_dev_${Date.now()}`, "dev", "dev");
+  await markPaid(p.order_id, `pay_dev_${Date.now()}`, "dev", "dev", p.amount);
   return ok({ paid: true });
 }

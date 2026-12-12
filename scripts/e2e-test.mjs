@@ -1,24 +1,39 @@
 // End-to-end test of Editing OS against a running PRODUCTION build (`npm run build && npm start`).
-// Uses a throwaway MySQL database and fake Razorpay keys: orders are seeded straight into the
-// database and "paid" with correctly signed checkout / webhook payloads, so no real payment is made.
+// Uses a throwaway MySQL database, fake Razorpay keys and a fake Razorpay API that this script
+// runs on RAZORPAY_API_BASE: orders are seeded into the database, the fake API reports each payment's
+// status, and checkout / webhook payloads are correctly signed, so no real payment is made.
 //
 //   DATABASE_URL=mysql://user:pass@127.0.0.1:3306/eos_test \
 //   RAZORPAY_KEY_ID=rzp_test_fake RAZORPAY_KEY_SECRET=test_secret RAZORPAY_WEBHOOK_SECRET=test_hook \
-//   ADMIN_PHONES=9000000001 npm run test:e2e -- http://127.0.0.1:3896
+//   ADMIN_PHONES=9000000001 RAZORPAY_API_BASE=http://127.0.0.1:3897 npm run test:e2e -- http://127.0.0.1:3896
 //
 // The server must run with the same env values. NEVER point DATABASE_URL at the live database:
 // the test creates and deletes members.
 import { createHmac } from "node:crypto";
+import http from "node:http";
 import mysql from "mysql2/promise";
 
 const BASE = process.argv[2] || "http://127.0.0.1:3896";
 const { DATABASE_URL, RAZORPAY_KEY_SECRET: KEY_SECRET, RAZORPAY_WEBHOOK_SECRET: HOOK_SECRET } = process.env;
 const ADMIN = (process.env.ADMIN_PHONES || "").split(",")[0].replace(/\D/g, "").slice(-10);
-if (!DATABASE_URL || !KEY_SECRET || !HOOK_SECRET || !ADMIN) {
-  console.error("Set DATABASE_URL, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET and ADMIN_PHONES (same values as the server).");
+const FAKE = /^http:\/\/127\.0\.0\.1:(\d+)$/.exec(process.env.RAZORPAY_API_BASE || "");
+if (!DATABASE_URL || !KEY_SECRET || !HOOK_SECRET || !ADMIN || !FAKE) {
+  console.error("Set DATABASE_URL, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, ADMIN_PHONES and RAZORPAY_API_BASE=http://127.0.0.1:<port> (same values as the server).");
   process.exit(2);
 }
 const PRICE = Number(process.env.PRICE_INR || 1499);
+
+// Fake Razorpay API: the server asks it whether a payment is captured. rzp.set(payId, {...}) decides.
+const rzp = new Map();
+const fakeApi = http.createServer((req, res) => {
+  const send = (code, obj) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(obj)); };
+  const m = /^\/payments\/([^/]+)(\/capture)?$/.exec(req.url);
+  const p = m && rzp.get(m[1]);
+  if (!p) return send(m ? 404 : 400, { error: { description: "not found" } }); // /orders also fails, like fake keys would
+  if (m[2]) { if (p.status !== "authorized") return send(400, { error: { description: "not authorized" } }); p.status = "captured"; p.captureCalls = (p.captureCalls || 0) + 1; }
+  send(200, { id: m[1], entity: "payment", currency: "INR", method: "upi", ...p });
+});
+await new Promise((r) => fakeApi.listen(Number(FAKE[1]), "127.0.0.1", r));
 
 let pass = 0, failN = 0; const fails = [];
 const ok = (cond, name, extra = "") => { if (cond) { pass++; console.log("  PASS", name); } else { failN++; fails.push(name); console.log("  FAIL", name, extra); } };
@@ -67,8 +82,8 @@ const memberStatus = async (phone) => (await q("SELECT status FROM members WHERE
 const goesTo = (r, path) => ((r.status === 307 || r.status === 308) && (r.headers.get("location") || "").startsWith(path)) ||
   (r.status === 200 && String(r.data).includes(`NEXT_REDIRECT;replace;${path}`));
 const isNotFound = (r) => r.status === 404 || (r.status === 200 && String(r.data).includes("NEXT_HTTP_ERROR_FALLBACK;404"));
-async function webhook(c, event, orderId, paymentId, amount, secret = HOOK_SECRET) {
-  const raw = JSON.stringify({ event, payload: { payment: { entity: { id: paymentId, order_id: orderId, amount, method: "upi" } } } });
+async function webhook(c, event, orderId, paymentId, amount, secret = HOOK_SECRET, status = event === "payment.failed" ? "failed" : "captured") {
+  const raw = JSON.stringify({ event, payload: { payment: { entity: { id: paymentId, order_id: orderId, amount, currency: "INR", status, method: "upi" } } } });
   return c("/api/razorpay/webhook", { method: "POST", raw, headers: { "content-type": "application/json", "x-razorpay-signature": sign(raw, secret) } });
 }
 
@@ -138,6 +153,19 @@ const other = await signup(buyer2, { phone: ph(2), email: "b2@example.com" });
 ok(other.data.status === "pending", "second buyer created");
 const steal = await buyer2("/api/pay/verify", { method: "POST", body: { razorpay_order_id: order1, razorpay_payment_id: payId, razorpay_signature: sign(`${order1}|${payId}`, KEY_SECRET) } });
 ok(steal.status === 404 && (await memberStatus(ph(2))) === "pending", "can't claim another member's order");
+const verify = (c, o, pid) => c("/api/pay/verify", { method: "POST", body: { razorpay_order_id: o, razorpay_payment_id: pid, razorpay_signature: sign(`${o}|${pid}`, KEY_SECRET) } });
+// A correctly signed checkout response is NOT enough: Razorpay must say the money is captured.
+for (const st of ["created", "failed", "refunded"]) {
+  const pid = `pay_e2e${run}x${st}`; rzp.set(pid, { order_id: order1, amount: PRICE * 100, status: st });
+  const r = await verify(buyer, order1, pid);
+  ok(r.status === 402 && (await memberStatus(ph(1))) === "pending", `signed checkout but Razorpay says "${st}" does not unlock`, `${r.status}`);
+}
+ok((await verify(buyer, order1, `pay_e2e${run}unknown`)).status === 502 && (await memberStatus(ph(1))) === "pending", "payment Razorpay doesn't know does not unlock");
+const pidOther = `pay_e2e${run}xother`; rzp.set(pidOther, { order_id: "order_someone_else", amount: PRICE * 100, status: "captured" });
+ok((await verify(buyer, order1, pidOther)).status === 402 && (await memberStatus(ph(1))) === "pending", "captured payment for a different order does not unlock");
+const pidLow = `pay_e2e${run}xlow`; rzp.set(pidLow, { order_id: order1, amount: 100, status: "captured" });
+ok((await verify(buyer, order1, pidLow)).status === 402 && (await memberStatus(ph(1))) === "pending", "captured but underpaid does not unlock");
+rzp.set(payId, { order_id: order1, amount: PRICE * 100, status: "captured" });
 const v1 = await buyer("/api/pay/verify", { method: "POST", body: { razorpay_order_id: order1, razorpay_payment_id: payId, razorpay_signature: sign(`${order1}|${payId}`, KEY_SECRET) } });
 ok(v1.data.ok && v1.data.paid, "valid checkout signature accepted", JSON.stringify(v1.data));
 ok((await memberStatus(ph(1))) === "paid", "member unlocked");
@@ -150,7 +178,16 @@ ok(again.data.paid === true, "paid member asking for an order gets paid:true (no
 
 const dash = await buyer("/dashboard?welcome=1");
 ok(dash.status === 200 && !String(dash.data).includes("NEXT_REDIRECT"), "paid member opens /dashboard");
+ok(/\\?"paid\\?":true/.test(String(dash.data)), "dashboard knows a real payment exists (shows \"Payment received\")");
 ok(goesTo(await buyer("/buy"), "/dashboard"), "paid member on /buy redirected to dashboard");
+
+// Payment authorized but not yet captured: the server captures it, then unlocks.
+const buyer9 = client();
+await signup(buyer9, { phone: ph(9), email: "b9@example.com" });
+const order9 = await seedOrder(await memberId(ph(9))), pid9 = `pay_e2e${run}9`;
+rzp.set(pid9, { order_id: order9, amount: PRICE * 100, status: "authorized" });
+const v9 = await verify(buyer9, order9, pid9);
+ok(v9.data.ok && rzp.get(pid9).captureCalls === 1 && (await memberStatus(ph(9))) === "paid", "authorized payment is captured with Razorpay, then unlocks", JSON.stringify(v9.data));
 const pr = await buyer("/api/member/prompts");
 ok(pr.status === 200 && typeof pr.data === "object" && pr.headers.get("cache-control")?.includes("private"), "prompts JSON served privately");
 const kit = await buyer("/api/member/kit");
@@ -180,6 +217,7 @@ const id3 = await memberId(ph(3));
 const order3 = await seedOrder(id3);
 ok((await hookBuyer("/api/razorpay/webhook", { method: "POST", raw: "{}", headers: { "content-type": "application/json" } })).status === 400, "unsigned webhook rejected");
 ok((await webhook(anon, "payment.captured", order3, `pay_e2e${run}3`, PRICE * 100, "wrong-secret")).status === 400, "webhook with wrong secret rejected");
+ok((await webhook(anon, "payment.captured", order3, `pay_e2e${run}3`, PRICE * 100, HOOK_SECRET, "authorized")).status === 200 && (await memberStatus(ph(3))) === "pending", "webhook for a payment that isn't captured does not unlock");
 const under = await webhook(anon, "payment.captured", order3, `pay_e2e${run}3`, 100);
 ok(under.status === 200 && (await memberStatus(ph(3))) === "pending", "underpaid webhook does not unlock");
 const wh = await webhook(anon, "order.paid", order3, `pay_e2e${run}3`, PRICE * 100);
@@ -195,6 +233,8 @@ ok((await q("SELECT status FROM payments WHERE order_id=?", [order3b]))[0].statu
 section("Owner / admin");
 const as = await admin("/api/auth/signup", { method: "POST", body: { name: "Owner", phone: ADMIN, email: "owner@example.com", password: "ownerpass1" } });
 ok(as.data.ok && as.data.status === "paid", "ADMIN_PHONES number unlocked without paying", JSON.stringify(as.data));
+const ownerDash = await admin("/dashboard?welcome=1");
+ok(ownerDash.status === 200 && /\\?"paid\\?":false/.test(String(ownerDash.data)), "owner account (no payment) is not told \"Payment received\"");
 const adm = await admin("/admin");
 ok(adm.status === 200 && String(adm.data).includes(ph(1)) && String(adm.data).includes("Members"), "admin page lists members");
 const id2 = await memberId(ph(2));
@@ -231,6 +271,7 @@ if (ids.length) {
 }
 ok(true, `removed ${ids.length} test members`);
 await db.end();
+fakeApi.close();
 
 console.log(`\n${pass} passed, ${failN} failed`);
 if (failN) { console.log("Failed:\n - " + fails.join("\n - ")); process.exit(1); }

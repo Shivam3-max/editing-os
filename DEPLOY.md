@@ -48,7 +48,7 @@ Gated files (`private/prompts.json`, `private/RelyTask-Editing-OS-Kit.zip`) are 
 `scripts/e2e-test.mjs` runs 87 checks against a **production build** (`npm run build && npm start`): public pages and security headers, gated files not public, sign-up validation, checkout signature (forged / other member's order refused), webhook unlock (unsigned, wrong secret and underpaid refused; idempotent), dashboard / prompts / kit gating, login / logout, admin unlock / block / unblock / reset, and the brute-force lock.
 It uses fake Razorpay keys and seeds orders straight into the database, so it needs a **throwaway** database (it deletes its test members and the `ADMIN_PHONES` account). Start the server and the test with the same values:
 ```bash
-export DATABASE_URL=mysql://eos:pw@127.0.0.1:3306/eos_test RAZORPAY_KEY_ID=rzp_test_fake RAZORPAY_KEY_SECRET=e2e_secret RAZORPAY_WEBHOOK_SECRET=e2e_hook ADMIN_PHONES=9000000001
+export DATABASE_URL=mysql://eos:pw@127.0.0.1:3306/eos_test RAZORPAY_KEY_ID=rzp_test_fake RAZORPAY_KEY_SECRET=e2e_secret RAZORPAY_WEBHOOK_SECRET=e2e_hook ADMIN_PHONES=9000000001 RAZORPAY_API_BASE=http://127.0.0.1:3897
 npm run build && PORT=3896 npm start &
 npm run test:e2e -- http://127.0.0.1:3896
 ```

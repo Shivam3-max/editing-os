@@ -10,7 +10,7 @@ import { PromptLibrary, usePrompts } from "./Prompts";
 import { AudioGuide, BrandForm, Help, NextSteps } from "./Pages";
 import { Palette } from "./Palette";
 
-export type MemberInfo = { name: string; phone: string; admin: boolean };
+export type MemberInfo = { name: string; phone: string; admin: boolean; paid?: boolean };
 type Item = { hash: string; label: string; icon: string; n?: number | string; hint: string };
 type Group = { title: string; items: Item[] };
 
@@ -169,7 +169,7 @@ function Shell({ member }: { member: MemberInfo }) {
         )}
 
         <main id="dash-main" className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 sm:py-8">
-          {welcome && <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl bg-[#e3f6e8] px-5 py-4 text-[#14532d]"><div><b>Welcome, {member.name.split(" ")[0]}! Payment received. 🎉</b><div className="text-[13.5px] opacity-80">Your dashboard is unlocked for life. Log in any time with {member.phone} and your password. Start with step 1 below.</div></div><button onClick={() => setWelcome(false)} aria-label="Dismiss" className="text-lg opacity-60 hover:opacity-100">✕</button></div>}
+          {welcome && <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl bg-[#e3f6e8] px-5 py-4 text-[#14532d]"><div><b>Welcome, {member.name.split(" ")[0]}!{member.paid ? " Payment received. 🎉" : ""}</b><div className="text-[13.5px] opacity-80">Your dashboard is unlocked for life. Log in any time with {member.phone} and your password. Start with step 1 below.</div></div><button onClick={() => setWelcome(false)} aria-label="Dismiss" className="text-lg opacity-60 hover:opacity-100">✕</button></div>}
           {page}
         </main>
         <footer className="mx-auto max-w-[1180px] px-6 pb-10 text-[11.5px] text-mute">RelyTask Editing OS · Members&apos; dashboard · Built for Claude. Not affiliated with Anthropic.</footer>
