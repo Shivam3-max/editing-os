@@ -230,12 +230,35 @@ await webhook(anon, "payment.failed", order3b, `pay_e2e${run}3b`, PRICE * 100);
 ok((await q("SELECT status FROM payments WHERE order_id=?", [order3b]))[0].status === "failed", "payment.failed marks order failed");
 
 /* ---------------------------------------------------------------- */
+section("Refunds");
+async function refundHook(orderId, paymentId, refunded, secret = HOOK_SECRET) {
+  const full = refunded >= PRICE * 100;
+  const raw = JSON.stringify({ event: "refund.processed", payload: {
+    refund: { entity: { id: `rfnd_${paymentId}${refunded}`, payment_id: paymentId, amount: refunded, status: "processed" } },
+    payment: { entity: { id: paymentId, order_id: orderId, amount: PRICE * 100, currency: "INR", status: full ? "refunded" : "captured", amount_refunded: refunded, refund_status: full ? "full" : "partial" } } } });
+  return anon("/api/razorpay/webhook", { method: "POST", raw, headers: { "content-type": "application/json", "x-razorpay-signature": sign(raw, secret) } });
+}
+const buyer8 = client();
+await signup(buyer8, { phone: ph(8), email: "b8@example.com" });
+const order8 = await seedOrder(await memberId(ph(8))), pid8 = `pay_e2e${run}8`;
+await webhook(anon, "payment.captured", order8, pid8, PRICE * 100);
+ok((await memberStatus(ph(8))) === "paid", "refund test buyer paid");
+ok((await refundHook(order8, pid8, PRICE * 100, "wrong-secret")).status === 400 && (await memberStatus(ph(8))) === "paid", "refund webhook with wrong secret ignored");
+ok((await refundHook(order8, pid8, 10000)).status === 200 && (await memberStatus(ph(8))) === "paid", "partial refund keeps access");
+ok((await refundHook(order8, pid8, PRICE * 100)).status === 200 && (await memberStatus(ph(8))) === "pending", "full refund locks the account");
+ok((await q("SELECT status FROM payments WHERE order_id=?", [order8]))[0].status === "refunded", "payment marked refunded");
+ok(goesTo(await buyer8("/dashboard"), "/buy") && (await buyer8("/api/member/prompts")).status === 401, "refunded buyer loses dashboard and prompts");
+await webhook(anon, "order.paid", order8, pid8, PRICE * 100);
+ok((await memberStatus(ph(8))) === "pending", "replayed paid webhook does not undo the refund");
+ok((await refundHook("order_unknown", "pay_unknown", PRICE * 100)).status === 200, "refund for unknown payment acknowledged");
+
 section("Owner / admin");
 const as = await admin("/api/auth/signup", { method: "POST", body: { name: "Owner", phone: ADMIN, email: "owner@example.com", password: "ownerpass1" } });
 ok(as.data.ok && as.data.status === "paid", "ADMIN_PHONES number unlocked without paying", JSON.stringify(as.data));
 const ownerDash = await admin("/dashboard?welcome=1");
 ok(ownerDash.status === 200 && /\\?"paid\\?":false/.test(String(ownerDash.data)), "owner account (no payment) is not told \"Payment received\"");
 const adm = await admin("/admin");
+ok(String(adm.data).includes("refunded"), "admin page shows the refund");
 ok(adm.status === 200 && String(adm.data).includes(ph(1)) && String(adm.data).includes("Members"), "admin page lists members");
 const id2 = await memberId(ph(2));
 ok((await admin("/api/admin", { method: "POST", body: { action: "unlock", memberId: id2 } })).data.ok && (await memberStatus(ph(2))) === "paid", "admin unlocks a member");

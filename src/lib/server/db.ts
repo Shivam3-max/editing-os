@@ -38,7 +38,7 @@ const SCHEMA = [
     order_id VARCHAR(64) NOT NULL UNIQUE,
     payment_id VARCHAR(64) NULL UNIQUE,
     amount INT UNSIGNED NOT NULL,
-    status ENUM('created','paid','failed') NOT NULL DEFAULT 'created',
+    status ENUM('created','paid','failed','refunded') NOT NULL DEFAULT 'created',
     method VARCHAR(32) NULL,
     source VARCHAR(16) NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -55,7 +55,12 @@ const SCHEMA = [
 ];
 
 async function ready() {
-  g.__eosReady ??= (async () => { for (const s of SCHEMA) await pool().query(s); })().catch((e) => { g.__eosReady = undefined; throw e; });
+  g.__eosReady ??= (async () => {
+    for (const s of SCHEMA) await pool().query(s);
+    // Tables made before refunds were handled: add the 'refunded' payment status.
+    const [c] = await pool().query<RowDataPacket[]>("SELECT COLUMN_TYPE AS t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payments' AND COLUMN_NAME = 'status'");
+    if (c[0] && !String(c[0].t).includes("'refunded'")) await pool().query("ALTER TABLE payments MODIFY status ENUM('created','paid','failed','refunded') NOT NULL DEFAULT 'created'");
+  })().catch((e) => { g.__eosReady = undefined; throw e; });
   return g.__eosReady;
 }
 
@@ -76,4 +81,4 @@ export async function exec(sql: string, params: unknown[] = []): Promise<ResultS
 }
 
 export type Member = { id: number; name: string; phone: string; email: string; pass_hash: string; status: "pending" | "paid" | "blocked"; paid_at: Date | null; last_login_at: Date | null; created_at: Date };
-export type Payment = { id: number; member_id: number; order_id: string; payment_id: string | null; amount: number; status: "created" | "paid" | "failed"; method: string | null; source: string | null; created_at: Date };
+export type Payment = { id: number; member_id: number; order_id: string; payment_id: string | null; amount: number; status: "created" | "paid" | "failed" | "refunded"; method: string | null; source: string | null; created_at: Date };

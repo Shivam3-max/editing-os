@@ -4,7 +4,7 @@
 1. `/buy`: the buyer creates an account (name, mobile = login ID, email, password) and accepts the no-refund terms.
 2. The server creates a Razorpay order for ₹`PRICE_INR` and opens Razorpay Checkout.
 3. On success, `/api/pay/verify` checks Razorpay's signature, marks the member paid and opens `/dashboard?welcome=1`.
-4. Backup: `/api/razorpay/webhook` (`payment.captured`, `order.paid`) unlocks the member even if the buyer closed the tab.
+4. Backup: `/api/razorpay/webhook` (`payment.captured`, `order.paid`) unlocks the member even if the buyer closed the tab. `refund.processed` with a full refund locks the account again.
 5. Members log in at `/login` with mobile + password. `/dashboard`, `/api/member/prompts` and `/api/member/kit` work only for paid members.
 6. `/admin` (phones in `ADMIN_PHONES`) lists members and payments, and lets you unlock, reset passwords and block.
 
@@ -38,7 +38,7 @@ Everything the build needs (Tailwind, TypeScript, types) is in `dependencies`, s
 6. **Razorpay webhook:** Account & Settings → Webhooks → Add new webhook
    - URL `https://editing-os.relytask.com/api/razorpay/webhook`
    - Secret: a long random string, also put in `RAZORPAY_WEBHOOK_SECRET`
-   - Active events: `payment.captured`, `order.paid`, `payment.failed`
+   - Active events: `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`
    - Add `editing-os.relytask.com` under Website/App details on the RelyTask Razorpay account if asked.
 7. Make sure **payment auto-capture** is on (Razorpay → Account & Settings → Payment capture → Automatic).
 

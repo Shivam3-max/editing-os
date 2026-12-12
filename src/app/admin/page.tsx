@@ -16,7 +16,7 @@ export default async function Admin() {
   if (!isAdmin(me)) notFound();
   const data = await rows<Row>(`
     SELECT m.id, m.name, m.phone, m.email, m.status, m.paid_at, m.created_at, m.last_login_at,
-           p.order_id, p.payment_id, p.amount, p.source
+           p.order_id, p.payment_id, p.amount, p.source, p.status AS pay_status
     FROM members m
     LEFT JOIN payments p ON p.id = (SELECT id FROM payments WHERE member_id = m.id ORDER BY status = 'paid' DESC, id DESC LIMIT 1)
     ORDER BY m.id DESC LIMIT 2000`);

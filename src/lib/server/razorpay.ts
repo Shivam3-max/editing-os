@@ -74,7 +74,7 @@ export async function confirmCaptured(orderId: string, paymentId: string, expect
 /** Marks the order paid and unlocks the member. Safe to call many times (checkout + webhook). */
 export async function markPaid(orderId: string, paymentId: string, source: "checkout" | "webhook" | "admin" | "dev", method: string | null, amount: number) {
   const p = await one<Payment>("SELECT * FROM payments WHERE order_id = ?", [orderId]);
-  if (!p) return null;
+  if (!p || p.status === "refunded") return null; // an old or replayed event must not undo a refund
   if (!(amount >= p.amount)) return null;
   if (p.status !== "paid") {
     await exec("UPDATE payments SET status='paid', payment_id=?, method=COALESCE(?, method), source=? WHERE id=? AND status<>'paid'", [paymentId, method ?? null, source, p.id]);
@@ -82,6 +82,18 @@ export async function markPaid(orderId: string, paymentId: string, source: "chec
     await exec("UPDATE payments SET method=COALESCE(method, ?) WHERE id=?", [method, p.id]);
   }
   await exec("UPDATE members SET status='paid', paid_at=COALESCE(paid_at, UTC_TIMESTAMP()) WHERE id=? AND status='pending'", [p.member_id]);
+  return p.member_id;
+}
+
+/** Full refund: the payment is marked refunded and the account goes back to unpaid, unless the
+ *  member has another paid payment or is blocked. Partial refunds keep access. */
+export async function markRefunded(paymentId: string, orderId: string | undefined) {
+  const p = await one<Payment>("SELECT * FROM payments WHERE payment_id = ? OR (payment_id IS NULL AND order_id = ?)", [paymentId, orderId ?? ""]);
+  if (!p) return null;
+  await exec("UPDATE payments SET status='refunded', payment_id=COALESCE(payment_id, ?) WHERE id=?", [paymentId, p.id]);
+  const other = await one<{ id: number }>("SELECT id FROM payments WHERE member_id=? AND status='paid' LIMIT 1", [p.member_id]);
+  // A blocked member stays blocked; clearing paid_at means "unblock" won't restore paid access either.
+  if (!other) await exec("UPDATE members SET status=IF(status='paid','pending',status), paid_at=NULL WHERE id=?", [p.member_id]);
   return p.member_id;
 }
 
